@@ -1,3 +1,114 @@
-# qnx-parity
+<p align="center"><img src="docs/media/logo.svg" width="112" height="112" alt="qnx-parity logo"></p>
 
-Run an upstream test suite on a QNX 8.0 target over SSH, compare it with a Linux reference run, and keep every difference explained.
+<h1 align="center">qnx-parity</h1>
+
+<p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-101b18" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/python-3.11%2B%20stdlib%20only-101b18" alt="Python 3.11 or newer, standard library only"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"></p>
+
+<p align="center"><b>Upstream test suites on QNX 8.0, compared with Linux test by test</b> · <i>setiap ujian yang gagal di QNX mesti ada sebab bertulis</i><br>
+<a href="#see-it-run">Terminal demo</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
+
+One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.
+
+<p align="center"><img src="docs/media/cli-help.svg" width="720" alt="Terminal output of qnx-parity --help listing the run, compare, explain and check commands"></p>
+
+## Why
+
+When a library is ported to QNX 8.0, its upstream test suite usually ends up summarised as one number
+of the form "X of Y tests pass". That number hides the questions a maintainer actually needs answered.
+Which of the failures also happen on Linux, so they are upstream issues and not QNX issues? Which ones
+are real platform differences? Is the explanation someone wrote last month still true, or does that test
+pass now? Today each port answers these questions with its own shell script that counts PASS and FAIL
+lines, and the answers live in someone's head.
+
+qnx-parity turns that work into one repeatable tool. It runs the suite on the QNX target over SSH, runs
+the same suite on Linux as the reference, and compares the two results test by test. A test that fails
+only on QNX must have a written reason in an exceptions file. The tool fails when a QNX-only failure has
+no reason, and it can also fail when a reason has gone stale because the test now passes.
+
+## How it works
+
+1. **Recipe.** A small TOML file names the upstream repository and a pinned commit, the build steps, the
+   test command, where the result files appear and which format they use.
+2. **Run on the target.** The source is fetched on the host, streamed to the target with `tar` over `ssh`
+   (QNX targets often have no `rsync`), built with the target's own toolchain and tested at low priority
+   inside one working folder, with no root access. The tool sets its own `PATH`, because a non-interactive
+   SSH session on QNX may start with a minimal one.
+3. **Run the reference.** The same recipe runs on Linux.
+4. **Compare.** Results from JUnit XML, TAP or automake `.trs` files are normalised to pass, fail, error or
+   skip. Each test lands in one class: both pass, both fail (an upstream baseline), fails only on QNX, passes
+   only on QNX, missing on QNX, or missing on Linux.
+5. **Explain.** Every QNX-only failure needs an entry with a class (upstream baseline, platform difference,
+   port gap or environment) and a reason of at least one full sentence. `explain --draft` writes the empty
+   entries for you; they keep failing until someone fills in the reason.
+6. **Check in CI.** `check` verifies committed results against the exceptions file without any QNX target,
+   so a pull request that adds an unexplained failure turns red.
+
+Each run also records a target fingerprint before and after. If the target reboots or changes in the
+middle of a run, which happens on shared lab machines, the run is marked invalid instead of compared.
+
+## Status
+
+The command-line skeleton, the packaged defaults, the exit codes and the host test gate are in place.
+The result parsers, the comparison and exceptions engine, and the SSH runner follow in that order, each
+with its own tests and decision record. Results from a real QNX 8.0 target will be committed under
+`examples/` together with the target fingerprint.
+
+## Quick start
+
+You need Python 3.11 or newer on a Linux or macOS host, plus `git`, `ssh` and `tar` for target runs. There are no third-party packages.
+
+```sh
+git clone https://github.com/aimanmalib/qnx-parity.git
+cd qnx-parity
+python3 -m qnxparity --help
+bash scripts/gerbang-ujian.sh
+```
+
+`pip install .` also works and puts a `qnx-parity` command on your `PATH`.
+
+Exit codes are part of the interface: `0` means no unexplained difference, `1` means a QNX-only failure
+has no reason, `2` means an exception is stale (with `--strict`), `3` means the run itself failed, and
+`64` means the command line was wrong. The values live in [`qnxparity/defaults.toml`](qnxparity/defaults.toml).
+
+## See it run
+
+<p align="center"><img src="docs/media/host-gate.svg" width="560" alt="Terminal output of the host unit tests: every test passes, with no network and no QNX target"></p>
+
+Both terminal images are produced from real command output by [`scripts/term_svg.py`](scripts/term_svg.py),
+which drops any per-test durations before writing the image:
+
+```sh
+python3 scripts/term_svg.py docs/media/cli-help.svg --title "qnx-parity --help" --show "qnx-parity --help" -- python3 -m qnxparity --help
+python3 scripts/term_svg.py docs/media/host-gate.svg --title "host tests: no network, no QNX target" \
+  --show "python3 -m unittest discover -s tests -v" --strip ' \(tests\.[^)]*\)' -- python3 -m unittest discover -s tests -t . -v
+```
+
+## Tests
+
+The host tests use only the standard library `unittest` module. They need no network and no QNX target;
+the SSH runner is tested against a fake `ssh` program. The same gate runs locally and in GitHub Actions on
+Python 3.11 and 3.13. Policy tests keep the package on the standard library, keep every source file at or
+under 300 lines, and make sure the code never calls `sudo` or `rsync`.
+
+## Limits
+
+- No timing figures. Parsers discard per-test durations and reports never contain them, because the QNX
+  license does not allow publishing benchmark results. Counts of passing and failing tests are kept.
+- CI never runs a QNX target. QNX results come from your own target and are committed as files.
+- The tool does not patch upstream code. A suite that does not build on QNX without changes is out of scope
+  for a recipe until the port itself is fixed.
+- One target at a time. There is no scheduler or dashboard.
+
+Design decisions are recorded in [`docs/decisions/`](docs/decisions/).
+
+## Bahasa Melayu
+
+qnx-parity menjalankan suite ujian huluan di sasaran QNX 8.0 melalui SSH dan di Linux sebagai rujukan,
+kemudian membanding keputusan ujian demi ujian. Setiap ujian yang gagal hanya di QNX mesti ada sebab
+bertulis dalam fail pengecualian; alat ini gagal bila ada perbezaan tanpa sebab. Dokumentasi penuh dalam
+bahasa Inggeris.
+
+## License
+
+Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).

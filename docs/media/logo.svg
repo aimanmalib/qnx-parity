@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="qnx-parity logo">
+  <title>qnx-parity logo</title>
+  <!-- Two columns of test results, QNX (amber) beside Linux (sage). One QNX result differs and carries a note mark. -->
+  <rect width="256" height="256" rx="56" fill="#101b18"/>
+  <g fill="#e8a23a">
+    <rect x="60" y="58" width="56" height="30" rx="8"/>
+    <rect x="60" y="113" width="56" height="30" rx="8" fill="none" stroke="#e8a23a" stroke-width="7"/>
+    <rect x="60" y="168" width="56" height="30" rx="8"/>
+  </g>
+  <g fill="#7fb6a4">
+    <rect x="140" y="58" width="56" height="30" rx="8"/>
+    <rect x="140" y="113" width="56" height="30" rx="8"/>
+    <rect x="140" y="168" width="56" height="30" rx="8"/>
+  </g>
+  <circle cx="88" cy="128" r="6" fill="#d9e4df"/>
+</svg>

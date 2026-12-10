@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="406" viewBox="0 0 750 406" role="img" aria-label="qnx-parity --help">
+<title>qnx-parity --help</title>
+<rect width="750" height="406" rx="10" fill="#101b18"/>
+<path d="M0 10a10 10 0 0 1 10-10h730a10 10 0 0 1 10 10v20H0z" fill="#182824"/>
+<circle cx="18" cy="15" r="5" fill="#e0705c"/>
+<circle cx="36" cy="15" r="5" fill="#e8a23a"/>
+<circle cx="54" cy="15" r="5" fill="#7fb6a4"/>
+<text x="375" y="19" fill="#7f958d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">qnx-parity --help</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<text x="18" y="63" fill="#e8a23a">$ qnx-parity --help</text>
+<text x="18" y="83" fill="#d9e4df">usage: qnx-parity [-h] [--version] &lt;command&gt; ...</text>
+<text x="18" y="103" fill="#d9e4df"></text>
+<text x="18" y="123" fill="#d9e4df">Upstream test-suite parity between a QNX 8.0 target and a Linux reference.</text>
+<text x="18" y="143" fill="#d9e4df"></text>
+<text x="18" y="163" fill="#d9e4df">positional arguments:</text>
+<text x="18" y="183" fill="#d9e4df">  &lt;command&gt;</text>
+<text x="18" y="203" fill="#d9e4df">    run       build and run a recipe&#x27;s test suite on a target (QNX over SSH, or local</text>
+<text x="18" y="223" fill="#d9e4df">              Linux)</text>
+<text x="18" y="243" fill="#d9e4df">    compare   compare the QNX run with the Linux reference run, test by test</text>
+<text x="18" y="263" fill="#d9e4df">    explain   write or update the exceptions file that explains each QNX-only failure</text>
+<text x="18" y="283" fill="#d9e4df">    check     verify committed results against the exceptions file (no target needed;</text>
+<text x="18" y="303" fill="#d9e4df">              for CI)</text>
+<text x="18" y="323" fill="#d9e4df"></text>
+<text x="18" y="343" fill="#d9e4df">options:</text>
+<text x="18" y="363" fill="#d9e4df">  -h, --help  show this help message and exit</text>
+<text x="18" y="383" fill="#d9e4df">  --version   show program&#x27;s version number and exit</text>
+</g></svg>

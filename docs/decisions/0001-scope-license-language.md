@@ -1,4 +1,4 @@
-# 0001 — Scope, license and language
+# 0001: Scope, license and language
 
 Status: accepted · 2026-12-11
 
@@ -22,7 +22,8 @@ whether an old explanation is still true. Each port writes its own ad hoc script
 4. **Values live in files, not code.** Exit codes, target PATH, working folder, priority and step limits are
    read from `qnxparity/defaults.toml`; recipes and exception files are TOML.
 5. **English only.** This is a developer tool with no end-user interface, aimed at an international audience;
-   documentation, messages and examples are in English. This is a deliberate exception to bilingual output.
+   documentation, messages and examples are in English. This is a deliberate exception to bilingual output;
+   the README carries a short Malay summary only.
 6. **No timing data.** Parsers drop per-test durations and reports never contain them. Results committed
    under `examples/` carry outcomes and counts only, because the QNX license does not allow publishing
    benchmark results.
