@@ -1,0 +1,2 @@
+TAP version 14
+1..0 # SKIP no serial port on this target

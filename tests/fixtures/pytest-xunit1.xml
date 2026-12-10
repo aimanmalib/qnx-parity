@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="2" tests="7" time="0.384" timestamp="2026-12-10T21:15:22.765255+00:00" hostname="build-host"><testcase classname="test_sample" name="test_adds" file="test_sample.py" line="2" time="0.003" /><testcase classname="test_sample" name="test_compares" file="test_sample.py" line="5" time="0.003"><failure message="assert [1, 2] == [1, 3]&#10;  &#10;  At index 1 diff: 2 != 3&#10;  Use -v to get more diff">def test_compares():
+&gt;       assert [1, 2] == [1, 3]
+E       assert [1, 2] == [1, 3]
+E         
+E         At index 1 diff: 2 != 3
+E         Use -v to get more diff
+
+test_sample.py:7: AssertionError</failure></testcase><testcase classname="test_sample" name="test_uses_fixture" file="test_sample.py" line="12" time="0.001"><error message="failed on setup with &quot;RuntimeError: fixture could not open the device&quot;">@pytest.fixture
+    def broken():
+&gt;       raise RuntimeError("fixture could not open the device")
+E       RuntimeError: fixture could not open the device
+
+test_sample.py:11: RuntimeError</error></testcase><testcase classname="test_sample" name="test_network" file="test_sample.py" line="15" time="0.001"><skipped type="pytest.skip" message="needs a network interface">/work/py/test_sample.py:16: needs a network interface</skipped></testcase><testcase classname="test_sample" name="test_known_bug" file="test_sample.py" line="19" time="0.004"><skipped type="pytest.xfail" message="known upstream bug" /></testcase><testcase classname="test_sample.TestParse" name="test_split[a b]" file="test_sample.py" line="24" time="0.001" /><testcase classname="test_sample.TestParse" name="test_split[x::y]" file="test_sample.py" line="24" time="0.001" /></testsuite></testsuites>

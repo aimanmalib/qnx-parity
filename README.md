@@ -49,10 +49,33 @@ middle of a run, which happens on shared lab machines, the run is marked invalid
 
 ## Status
 
-The command-line skeleton, the packaged defaults, the exit codes and the host test gate are in place.
-The result parsers, the comparison and exceptions engine, and the SSH runner follow in that order, each
-with its own tests and decision record. Results from a real QNX 8.0 target will be committed under
-`examples/` together with the target fingerprint.
+Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, and the result
+parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)). Next, in this order:
+the comparison and exceptions engine, then the SSH runner, each with its own tests and decision record.
+Results from a real QNX 8.0 target will be committed under `examples/` together with the target fingerprint.
+
+## Result formats
+
+| Format | Written by | Read as |
+|---|---|---|
+| JUnit XML | pytest `--junitxml` (xunit1 and xunit2), `ctest --output-junit`, googletest `--gtest_output=xml` | one result per `<testcase>`, id `classname::name` |
+| TAP 13 / 14 | Perl `Test::More`, `node --test --test-reporter=tap`, any TAP producer | one result per test point, subtests as `parent::child` |
+| automake `.trs` | `make check` with the parallel test harness | one result per script, `script#n` for TAP-driver files |
+
+Every result becomes `pass`, `fail`, `error` or `skip`, with no duration. A few rules matter when the same
+suite runs on two systems, and each is covered by a test on real runner output in `tests/fixtures/`:
+
+- A suite that stops early counts. A TAP plan that does not match the points seen, or a `Bail out!`, adds an
+  `error` result, so a crash on QNX is not mistaken for a shorter suite.
+- ctest reports a test whose executable is missing as skipped in its JUnit file but as failed on screen; it is
+  read as `error`. A test with `status="disabled"` is a skip, not a pass.
+- An expected failure (`xfail`, TAP `# TODO`, automake `XFAIL`) is a skip; automake `XPASS` is a failure.
+- The same id twice in one file (pytest reports a teardown error as a second test case) keeps the most severe
+  outcome.
+- XML files that declare entities are refused, because result files come from another machine.
+
+These mappings live in `qnxparity/defaults.toml`, not in code. Decision record:
+[0002](docs/decisions/0002-result-model-and-parsers.md).
 
 ## Quick start
 
@@ -81,7 +104,7 @@ which drops any per-test durations before writing the image:
 ```sh
 python3 scripts/term_svg.py docs/media/cli-help.svg --title "qnx-parity --help" --show "qnx-parity --help" -- python3 -m qnxparity --help
 python3 scripts/term_svg.py docs/media/host-gate.svg --title "host tests: no network, no QNX target" \
-  --show "python3 -m unittest discover -s tests -v" --strip ' \(tests\.[^)]*\)' -- python3 -m unittest discover -s tests -t . -v
+  --show "python3 -m unittest discover -s tests -v" --strip ' \(tests\.[^)]*\)' --tail 18 -- python3 -m unittest discover -s tests -t . -v
 ```
 
 ## Tests

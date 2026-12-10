@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="5"
+	failures="1"
+	disabled="1"
+	skipped="2"
+	hostname="build-host"
+	time="0"
+	timestamp="2026-12-10T21:15:39"
+	>
+	<testcase name="parse_ok" classname="parse_ok" time="0.0829613" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="parse_bad" classname="parse_bad" time="0.00426903" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>expected 3, got 4
+</system-out>
+	</testcase>
+	<testcase name="needs_device" classname="needs_device" time="0.00234147" status="notrun">
+		<skipped message="SKIP_RETURN_CODE=77"/>
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="not_built" classname="not_built" time="0" status="notrun">
+		<skipped message="Unable to find executable"/>
+		<properties/>
+		<system-out>Unable to find executable: does_not_exist</system-out>
+	</testcase>
+	<testcase name="turned_off" classname="turned_off" time="0" status="disabled">
+		<properties/>
+		<system-out>Disabled</system-out>
+	</testcase>
+</testsuite>

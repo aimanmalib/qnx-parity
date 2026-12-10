@@ -1,0 +1,4 @@
+1..6
+ok 1 - opens a file
+not ok 2 - adds numbers
+ok 3 # skip no /dev/ptmx on this target

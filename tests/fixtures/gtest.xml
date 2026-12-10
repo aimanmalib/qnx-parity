@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="1" disabled="1" errors="0" time="0." timestamp="2026-12-10T21:17:37.852" name="AllTests">
+  <testsuite name="Math" tests="2" failures="1" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-10T21:17:37.852">
+    <testcase name="Adds" file="/work/gt/sample_test.cc" line="2" status="run" result="completed" time="0." timestamp="2026-12-10T21:17:37.852" classname="Math" />
+    <testcase name="Divides" file="/work/gt/sample_test.cc" line="3" status="run" result="completed" time="0." timestamp="2026-12-10T21:17:37.852" classname="Math">
+      <failure message="/work/gt/sample_test.cc:3&#x0A;Expected equality of these values:&#x0A;  4&#x0A;  7 / 2&#x0A;    Which is: 3&#x0A;integer division&#x0A;" type=""><![CDATA[/work/gt/sample_test.cc:3
+Expected equality of these values:
+  4
+  7 / 2
+    Which is: 3
+integer division
+]]></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Clock" tests="2" failures="0" disabled="1" skipped="1" errors="0" time="0." timestamp="2026-12-10T21:17:37.852">
+    <testcase name="NeedsMonotonic" file="/work/gt/sample_test.cc" line="4" status="run" result="skipped" time="0." timestamp="2026-12-10T21:17:37.852" classname="Clock">
+      <skipped message="/work/gt/sample_test.cc:4&#x0A;no monotonic clock on this target&#x0A;"><![CDATA[/work/gt/sample_test.cc:4
+no monotonic clock on this target
+]]></skipped>
+    </testcase>
+    <testcase name="DISABLED_Drift" file="/work/gt/sample_test.cc" line="5" status="notrun" result="suppressed" time="0." timestamp="1970-01-01T00:00:00.000" classname="Clock" />
+  </testsuite>
+  <testsuite name="Small/Sizes" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-12-10T21:17:37.852">
+    <testcase name="Fits/0" value_param="1" file="/work/gt/sample_test.cc" line="7" status="run" result="completed" time="0." timestamp="2026-12-10T21:17:37.852" classname="Small/Sizes" />
+    <testcase name="Fits/1" value_param="64" file="/work/gt/sample_test.cc" line="7" status="run" result="completed" time="0." timestamp="2026-12-10T21:17:37.852" classname="Small/Sizes" />
+  </testsuite>
+</testsuites>

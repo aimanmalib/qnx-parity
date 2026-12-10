@@ -17,3 +17,35 @@ step_timeout_s = 1200          # limit for each build or test step
 
 [output]
 dir = "out"                    # local folder for run results: <dir>/<recipe>/<target>/
+
+[results]
+# Every parser maps its format onto these four outcomes. Listed from least to most severe:
+# when one test id appears more than once in a file, the most severe outcome is kept.
+outcomes = ["pass", "skip", "fail", "error"]
+detail_max = 200               # characters of the first failure line kept with a result
+
+[formats]
+# Result-file format guessed from the file name when a recipe does not name one.
+junit = [".xml"]
+tap = [".tap", ".t.out"]
+trs = [".trs"]
+
+[junit]
+# ctest writes status="notrun" + <skipped> for a test whose executable is missing, while ctest itself
+# counts it as failed. Skips whose message starts with one of these prefixes are read as errors.
+notrun_error_messages = ["Unable to find executable"]
+# testcase status values (ctest, googletest) that mean "not run" even when no <skipped> child exists.
+skip_status = ["disabled", "notrun", "suppressed"]
+
+[tap]
+todo_not_ok = "skip"           # expected failure (TODO) — the suite marks it as known, not a regression
+todo_ok = "pass"               # unexpected pass of a TODO test
+
+[trs]
+# automake test-result keywords (":test-result: <KEYWORD>").
+PASS = "pass"
+SKIP = "skip"
+XFAIL = "skip"                 # expected failure
+FAIL = "fail"
+XPASS = "fail"                 # automake counts an unexpected pass as a failure
+ERROR = "error"

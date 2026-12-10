@@ -1,0 +1,13 @@
+1..6
+ok 1 - opens a file
+not ok 2 - adds numbers
+ok 3 # skip no /dev/ptmx on this target
+not ok 4 - rounds half to even # TODO upstream bug 412
+#   Failed (TODO) test 'rounds half to even'
+#   at t.pl line 5.
+# Subtest: path handling
+    1..2
+    ok 1 - joins
+    not ok 2 - normalises
+not ok 5 - path handling
+ok 6 - escaped \\\# hash in name

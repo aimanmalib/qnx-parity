@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import pathlib
 import sys
 import tempfile
@@ -34,7 +36,7 @@ class TermSvgTest(unittest.TestCase):
             rc = term_svg.main([str(out), "--show", "demo", "--", sys.executable, "-c", "print(1)"])
             self.assertEqual(rc, 0)
             self.assertTrue(out.read_text(encoding="utf-8").startswith("<svg"))
-            with self.assertRaises(SystemExit):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                 term_svg.main([str(out)])
 
 

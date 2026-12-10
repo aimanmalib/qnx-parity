@@ -1,39 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1052" height="646" viewBox="0 0 1052 646" role="img" aria-label="host tests: no network, no QNX target">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="446" viewBox="0 0 640 446" role="img" aria-label="host tests: no network, no QNX target">
 <title>host tests: no network, no QNX target</title>
-<rect width="1052" height="646" rx="10" fill="#101b18"/>
-<path d="M0 10a10 10 0 0 1 10-10h1032a10 10 0 0 1 10 10v20H0z" fill="#182824"/>
+<rect width="640" height="446" rx="10" fill="#101b18"/>
+<path d="M0 10a10 10 0 0 1 10-10h620a10 10 0 0 1 10 10v20H0z" fill="#182824"/>
 <circle cx="18" cy="15" r="5" fill="#e0705c"/>
 <circle cx="36" cy="15" r="5" fill="#e8a23a"/>
 <circle cx="54" cy="15" r="5" fill="#7fb6a4"/>
-<text x="526" y="19" fill="#7f958d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">host tests: no network, no QNX target</text>
+<text x="320" y="19" fill="#7f958d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">host tests: no network, no QNX target</text>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
 <text x="18" y="63" fill="#e8a23a">$ python3 -m unittest discover -s tests -v</text>
-<text x="18" y="83" fill="#d9e4df">test_every_command_is_registered ... ok</text>
-<text x="18" y="103" fill="#d9e4df">test_missing_command_uses_usage_code_not_a_result_code ... ok</text>
-<text x="18" y="123" fill="#d9e4df">test_module_entry_point ... ok</text>
-<text x="18" y="143" fill="#d9e4df">test_unimplemented_command_returns_error_code ... ok</text>
-<text x="18" y="163" fill="#d9e4df">test_unknown_command_uses_usage_code ... ok</text>
-<text x="18" y="183" fill="#d9e4df">test_version ... ok</text>
-<text x="18" y="203" fill="#d9e4df">test_broken_toml_is_a_config_error ... ok</text>
-<text x="18" y="223" fill="#d9e4df">test_duplicate_exit_code_rejected ... ok</text>
-<text x="18" y="243" fill="#d9e4df">test_exit_codes_are_distinct ... ok</text>
-<text x="18" y="263" fill="#d9e4df">test_missing_exit_table_is_named ... ok</text>
-<text x="18" y="283" fill="#d9e4df">test_non_integer_exit_code_rejected ... ok</text>
-<text x="18" y="303" fill="#d9e4df">test_packaged_defaults_load ... ok</text>
-<text x="18" y="323" fill="#d9e4df">test_files_stay_small ... ok</text>
-<text x="18" y="343" fill="#d9e4df">test_no_privileged_or_rsync_calls ... ok</text>
-<text x="18" y="363" fill="#d9e4df">test_package_imports_standard_library_only ... ok</text>
-<text x="18" y="383" fill="#d9e4df">test_capture_drops_durations ... ok</text>
-<text x="18" y="403" fill="#d9e4df">test_capture_strip_and_tail ... ok</text>
-<text x="18" y="423" fill="#d9e4df">test_main_writes_svg_and_requires_command ... usage: python3 -m unittest [-h] [--title TITLE] [--show SHOW] [--tail TAIL]</text>
-<text x="18" y="443" fill="#d9e4df">                           [--strip STRIP]</text>
-<text x="18" y="463" fill="#d9e4df">                           out</text>
-<text x="18" y="483" fill="#d9e4df">python3 -m unittest: error: missing command after --</text>
-<text x="18" y="503" fill="#d9e4df">ok</text>
-<text x="18" y="523" fill="#d9e4df">test_render_escapes_markup_and_keeps_indentation ... ok</text>
-<text x="18" y="543" fill="#d9e4df"></text>
-<text x="18" y="563" fill="#d9e4df">----------------------------------------------------------------------</text>
-<text x="18" y="583" fill="#d9e4df">Ran 19 tests</text>
-<text x="18" y="603" fill="#d9e4df"></text>
-<text x="18" y="623" fill="#7fb6a4">OK</text>
+<text x="18" y="83" fill="#d9e4df">test_outcomes_come_from_defaults ... ok</text>
+<text x="18" y="103" fill="#d9e4df">test_result_has_no_duration_field ... ok</text>
+<text x="18" y="123" fill="#d9e4df">test_file_without_results ... ok</text>
+<text x="18" y="143" fill="#d9e4df">test_single_result_uses_the_script_name ... ok</text>
+<text x="18" y="163" fill="#d9e4df">test_tap_driver_file_numbers_each_result ... ok</text>
+<text x="18" y="183" fill="#d9e4df">test_unknown_keyword_names_file_and_line ... ok</text>
+<text x="18" y="203" fill="#d9e4df">test_files_stay_small ... ok</text>
+<text x="18" y="223" fill="#d9e4df">test_no_privileged_or_rsync_calls ... ok</text>
+<text x="18" y="243" fill="#d9e4df">test_package_imports_standard_library_only ... ok</text>
+<text x="18" y="263" fill="#d9e4df">test_capture_drops_durations ... ok</text>
+<text x="18" y="283" fill="#d9e4df">test_capture_strip_and_tail ... ok</text>
+<text x="18" y="303" fill="#d9e4df">test_main_writes_svg_and_requires_command ... ok</text>
+<text x="18" y="323" fill="#d9e4df">test_render_escapes_markup_and_keeps_indentation ... ok</text>
+<text x="18" y="343" fill="#d9e4df"></text>
+<text x="18" y="363" fill="#d9e4df">----------------------------------------------------------------------</text>
+<text x="18" y="383" fill="#d9e4df">Ran 49 tests</text>
+<text x="18" y="403" fill="#d9e4df"></text>
+<text x="18" y="423" fill="#7fb6a4">OK</text>
 </g></svg>
