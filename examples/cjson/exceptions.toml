@@ -1,0 +1,15 @@
+# Exceptions for qnx-parity: one entry per test that fails (or is missing) only on QNX.
+# Fill in class and reason for each drafted entry; an empty one keeps the comparison failing.
+
+# qnx-only-fail: linux=pass qnx=fail
+# SEGFAULT
+[[exception]]
+match = "misc_tests"
+class = "platform-difference"
+reason = """\
+Unity test cjson_should_not_follow_too_deep_circular_references calls cJSON_Duplicate on a circular \
+list; cJSON recurses up to CJSON_CIRCULAR_LIMIT (10000) levels before giving up. That depth fits in \
+the 8 MiB main-thread stack a Linux process gets by default, not in the smaller one a QNX 8.0 process \
+starts with, so the program dies with SIGSEGV before the limit is reached. Checked on both systems: \
+on Linux the same binary also crashes under `ulimit -s 512`; on QNX all 30 misc_tests pass when built \
+with -DCJSON_CIRCULAR_LIMIT=1000, and `ulimit -s unlimited` does not change the main-thread stack."""

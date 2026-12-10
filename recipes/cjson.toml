@@ -1,0 +1,20 @@
+# cJSON (MIT) — a small C JSON parser with a CMake/CTest suite of Unity test programs.
+name = "cjson"
+
+[source]
+git = "https://github.com/DaveGamble/cJSON"
+rev = "c859b25da02955fef659d658b8f324b5cde87be3"   # tag v1.7.19
+
+[build]
+steps = [
+  "cmake -S . -B build -DENABLE_CJSON_TEST=ON -DENABLE_CJSON_UTILS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DENABLE_CUSTOM_COMPILER_FLAGS=OFF",
+  "cmake --build build",
+]
+
+[test]
+command = "cd build && ctest --output-junit ctest.xml"
+results = ["build/ctest.xml"]
+format = "junit"
+
+[target]
+needs = ["cmake", "ctest", "make", "cc"]

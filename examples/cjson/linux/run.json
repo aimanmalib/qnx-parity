@@ -1,0 +1,11 @@
+{
+  "recipe": "cjson",
+  "rev": "c859b25da02955fef659d658b8f324b5cde87be3",
+  "format": "junit",
+  "target": "local",
+  "test_exit": 0,
+  "files": [
+    "build/ctest.xml"
+  ],
+  "tool": "0.1.0"
+}
