@@ -50,10 +50,46 @@ middle of a run, which happens on shared lab machines, the run is marked invalid
 ## Status
 
 Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
-parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), and the comparison
-engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)). Next: the
-recipe format and the SSH runner. Results from a real QNX 8.0 target will be committed under `examples/`
-together with the target fingerprint.
+parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), the comparison
+engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), and the
+recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)). Next: recipes for real
+upstream projects, with results from a real QNX 8.0 target committed under `examples/` together with the
+target fingerprint.
+
+## Recipes
+
+```toml
+name = "cjson"                       # optional, defaults to the file name
+[source]
+git = "https://github.com/example/project.git"
+rev = "0123456789abcdef0123456789abcdef01234567"   # a full commit sha: tags and branches can move
+[build]
+steps = ["cmake -S . -B build", "cmake --build build"]
+[test]
+command = "cd build && ctest --output-junit ctest.xml"
+results = ["build/ctest.xml"]        # globs, relative to the source folder
+format = "junit"                     # optional: junit | tap | trs
+[env]
+CFLAGS = "-O1"
+[target]
+needs = ["cmake", "make"]            # checked on the target before anything is sent
+timeout_s = 600                      # optional limit for each step
+```
+
+```sh
+qnx-parity run recipes/cjson.toml --target ssh:qnx-target --ssh-config ssh_config   # writes out/cjson/qnx/
+qnx-parity run recipes/cjson.toml --target local                                    # writes out/cjson/linux/
+qnx-parity compare out/cjson
+```
+
+`qnx-target` is a host alias in your SSH client configuration (`--ssh-config` is optional). The source is
+fetched once on the host and cached per commit, so the target needs no network access and both sides build
+the same tree. A run writes `results/`, `fingerprint.txt`, `run.json` and `log.txt`, with test durations
+removed from every file and the machine's host name replaced by `qnx-target` or `linux-host`. Failing tests
+are results, not errors; a failed build step, a step over its time limit, a missing command, no result
+files or a changed fingerprint stop the run with exit code `3` and a `<name>.failed.log`, and the previous
+run folder is left as it was. The transport rules are in
+[ADR 0004](docs/decisions/0004-recipes-and-ssh-transport.md).
 
 ## Exceptions
 

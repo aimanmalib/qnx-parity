@@ -1,0 +1,18 @@
+# Recipe for the test suite in src/ (a local folder, so the tests need no network).
+name = "calc"
+
+[source]
+path = "src"
+
+[build]
+steps = ["make check_calc"]
+
+[test]
+command = "make check"
+results = ["*.tap"]
+
+[env]
+CC = "cc"
+
+[target]
+needs = ["make", "cc"]

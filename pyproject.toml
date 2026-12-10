@@ -21,7 +21,7 @@ classifiers = [
 qnx-parity = "qnxparity.cli:main"
 
 [tool.setuptools]
-packages = ["qnxparity", "qnxparity.parse"]
+packages = ["qnxparity", "qnxparity.parse", "qnxparity.targets"]
 
 [tool.setuptools.package-data]
 qnxparity = ["defaults.toml"]

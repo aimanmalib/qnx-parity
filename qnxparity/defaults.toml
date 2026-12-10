@@ -14,6 +14,35 @@ path = ["/usr/bin", "/bin", "/proc/boot", "/system/bin"]
 workdir = "$HOME/qnx-parity"   # remote working folder; the tool never writes outside it
 nice = 10                      # run builds and tests at lower priority on a shared target
 step_timeout_s = 1200          # limit for each build or test step
+# Placeholder written into fingerprint.txt in place of the machine's host name, by target kind,
+# so that committed results do not name anyone's machine.
+hostname = { local = "linux-host", ssh = "qnx-target" }
+
+[ssh]
+program = "ssh"
+options = ["-o", "BatchMode=yes"]   # never stop to ask for a password in an unattended run
+
+[fingerprint]
+# Shell commands run on the target before and after a run; any change means the target was
+# rebooted or replaced mid-run and the run is invalid. The first line becomes the report header.
+# Boot identity: Linux exposes a boot id; QNX 8.0 has no `date` but `pidin info` prints BootTime.
+commands = [
+  "uname -a",
+  "cat /proc/sys/kernel/random/boot_id 2>/dev/null || pidin info 2>/dev/null | sed -n 's/.*BootTime://p'",
+]
+
+[source]
+exclude = [".git"]             # never sent to the target
+cache = ".sources"             # host-side clone cache, under [output] dir
+
+[normalise]
+# Applied to fetched result files and to log.txt, so a run never writes test durations to disk
+# (the QNX license terms do not allow publishing benchmark results). [regex, replacement] pairs.
+patterns = [
+  ['(\b(?:time|duration|duration_ms|timestamp)=)"[^"]*"', '\1"0"'],
+  ['(\b(?:time|duration_ms)[:=] ?)\d+(?:\.\d+)?(?:ms|s)?\b', '\g<1>0'],
+  ['\b\d+(?:\.\d+)? ?(?:sec|secs|seconds|ms|µs|us|ns)\b', '<t>'],
+]
 
 [output]
 dir = "out"                    # local folder for run results: <dir>/<recipe>/<target>/
@@ -64,6 +93,7 @@ classes = ["qnx-only-fail", "missing-on-qnx", "both-fail", "qnx-only-pass", "mis
 results_dir = "results"        # result files; when absent, files in the run folder itself are read
 fingerprint = "fingerprint.txt"
 meta = "run.json"              # optional: {"recipe": ..., "rev": ..., "format": ...}
+log = "log.txt"                # build and test output of `run`, durations replaced ([normalise])
 # Sub-folders of an example folder (`compare <folder>`, `check <folder>`).
 linux = "linux"
 qnx = "qnx"

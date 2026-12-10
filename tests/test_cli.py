@@ -25,11 +25,8 @@ class CliTest(unittest.TestCase):
         for name in ("run", "compare", "explain", "check"):
             self.assertIn(name, out)
 
-    def test_unimplemented_command_returns_error_code(self):
-        for name in set(cli.COMMANDS) - set(commands.HANDLED):
-            rc, _, err = run_main(name)
-            self.assertEqual(rc, exit_code("error"), name)
-            self.assertIn("not implemented", err)
+    def test_every_command_is_implemented(self):
+        self.assertEqual(set(cli.COMMANDS), set(commands.HANDLED) | {"run"})
 
     def test_comparison_commands_without_paths_are_usage_errors(self):
         for name in commands.HANDLED:
