@@ -1,0 +1,26 @@
+name: ci
+
+# Host-side tests only. No QNX target or SDP runs in CI; QNX results are produced on a
+# developer's own target and committed under examples/.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Quality gate
+        run: bash scripts/gerbang-ujian.sh

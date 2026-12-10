@@ -1,0 +1,19 @@
+# Default values read by qnxparity. Code reads these; it does not hard-code them.
+# Recipes and command-line options may override the [target] values per run.
+
+[exit]
+ok = 0            # no unexplained difference
+unexplained = 1   # a test fails only on QNX and no exception explains it
+stale = 2         # --strict: an exception no longer matches a failing test
+error = 3         # the run itself could not be completed (or the command is not available yet)
+usage = 64        # bad command line (sysexits EX_USAGE); kept apart from the result codes above
+
+[target]
+# A non-interactive SSH session on QNX 8.0 may start with a minimal PATH, so the tool sets its own.
+path = ["/usr/bin", "/bin", "/proc/boot", "/system/bin"]
+workdir = "$HOME/qnx-parity"   # remote working folder; the tool never writes outside it
+nice = 10                      # run builds and tests at lower priority on a shared target
+step_timeout_s = 1200          # limit for each build or test step
+
+[output]
+dir = "out"                    # local folder for run results: <dir>/<recipe>/<target>/
