@@ -6,7 +6,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 
-from qnxparity import __version__
+from qnxparity import __version__, commands
 from qnxparity.config import exit_code
 
 COMMANDS = {
@@ -34,12 +34,16 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", metavar="<command>", parser_class=_Parser)
     sub.required = True
     for name, help_text in COMMANDS.items():
-        sub.add_parser(name, help=help_text, description=help_text)
+        cmd = sub.add_parser(name, help=help_text, description=help_text)
+        if name in commands.HANDLED:
+            commands.add_arguments(name, cmd)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command in commands.HANDLED:
+        return commands.run(args.command, args)
     print(f"qnx-parity {args.command}: not implemented yet", file=sys.stderr)
     return exit_code("error")
 

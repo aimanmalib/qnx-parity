@@ -4,7 +4,7 @@ import subprocess
 import sys
 import unittest
 
-from qnxparity import __version__, cli
+from qnxparity import __version__, cli, commands
 from qnxparity.config import exit_code
 
 
@@ -26,10 +26,16 @@ class CliTest(unittest.TestCase):
             self.assertIn(name, out)
 
     def test_unimplemented_command_returns_error_code(self):
-        for name in cli.COMMANDS:
+        for name in set(cli.COMMANDS) - set(commands.HANDLED):
             rc, _, err = run_main(name)
             self.assertEqual(rc, exit_code("error"), name)
             self.assertIn("not implemented", err)
+
+    def test_comparison_commands_without_paths_are_usage_errors(self):
+        for name in commands.HANDLED:
+            rc, _, err = run_main(name)
+            self.assertEqual(rc, exit_code("usage"), name)
+            self.assertIn("--linux", err)
 
     def test_missing_command_uses_usage_code_not_a_result_code(self):
         rc, _, err = run_main()

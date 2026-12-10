@@ -49,3 +49,32 @@ XFAIL = "skip"                 # expected failure
 FAIL = "fail"
 XPASS = "fail"                 # automake counts an unexpected pass as a failure
 ERROR = "error"
+
+[compare]
+# Outcomes that count as failing. Anything else (pass, skip) counts as not failing.
+failing = ["fail", "error"]
+# Classes that must be explained by an exception, or the comparison fails.
+# A test missing on QNX hides a crash or a build gap as easily as a failure does.
+needs_reason = ["qnx-only-fail", "missing-on-qnx"]
+# Every class, in report order.
+classes = ["qnx-only-fail", "missing-on-qnx", "both-fail", "qnx-only-pass", "missing-on-linux", "both-pass"]
+
+[run]
+# Layout of a run folder written by `run` and read by `compare`/`check`.
+results_dir = "results"        # result files; when absent, files in the run folder itself are read
+fingerprint = "fingerprint.txt"
+meta = "run.json"              # optional: {"recipe": ..., "rev": ..., "format": ...}
+# Sub-folders of an example folder (`compare <folder>`, `check <folder>`).
+linux = "linux"
+qnx = "qnx"
+
+[exceptions]
+file = "exceptions.toml"
+classes = ["upstream-baseline", "platform-difference", "port-gap", "environment"]
+reason_min = 20                # characters; a draft entry has an empty reason and explains nothing
+keys = ["match", "class", "reason", "link"]
+
+[report]
+formats = ["md", "json", "junit"]
+md_rows_max = 200              # Markdown lists at most this many tests per class
+junit_suite = "qnx-parity"

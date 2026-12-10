@@ -49,10 +49,28 @@ middle of a run, which happens on shared lab machines, the run is marked invalid
 
 ## Status
 
-Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, and the result
-parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)). Next, in this order:
-the comparison and exceptions engine, then the SSH runner, each with its own tests and decision record.
-Results from a real QNX 8.0 target will be committed under `examples/` together with the target fingerprint.
+Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
+parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), and the comparison
+engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)). Next: the
+recipe format and the SSH runner. Results from a real QNX 8.0 target will be committed under `examples/`
+together with the target fingerprint.
+
+## Exceptions
+
+```toml
+[[exception]]
+match = "suite::test_name"           # an exact test id, or a glob such as "suite::test_mmap_*"
+class = "platform-difference"        # upstream-baseline | platform-difference | port-gap | environment
+reason = "What fails on QNX, why, and why that is acceptable, in full sentences."
+link = "https://example.org/issue/42"   # optional
+```
+
+`qnx-parity explain <folder> --draft` appends one empty entry for each test that fails or is missing only on
+QNX, with the outcome on both sides and the first failure line as a comment. An empty class or a reason
+shorter than 20 characters explains nothing, so `check` keeps failing until a person writes the reason. An
+entry that no longer explains anything (the test passes again) is reported as stale and fails with
+`--strict`. `compare` writes the report as Markdown (default), JSON or JUnit XML. The rules are in
+[ADR 0003](docs/decisions/0003-comparison-exceptions-exit-codes.md).
 
 ## Result formats
 
