@@ -1,5 +1,6 @@
 """Committed example results: real runs on QNX 8.0 and Linux that the tool must keep accepting."""
 
+import importlib.util
 import pathlib
 import re
 import subprocess
@@ -43,6 +44,22 @@ class ExamplesTest(unittest.TestCase):
                     text = path.read_text(errors="replace")
                     self.assertIsNone(DURATION.search(text))
                     self.assertIsNone(PRIVATE.search(text))
+
+    def test_no_absolute_source_paths_or_host_names_in_results(self):
+        for path in sorted(EXAMPLES.rglob("results/**/*")):
+            if path.is_file():
+                name = path.relative_to(EXAMPLES).parts[0]
+                with self.subTest(file=str(path.relative_to(ROOT))):
+                    text = path.read_text(errors="replace")
+                    self.assertNotIn(f"/{name}/src/", text)
+                    self.assertNotRegex(text, r'hostname="(?!target")')
+
+    def test_readme_table_matches_results(self):
+        spec = importlib.util.spec_from_file_location("examples_table", ROOT / "scripts" / "examples_table.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertEqual(mod.current(), mod.table(),
+                         "examples/README.md is out of date: python3 scripts/examples_table.py --write")
 
 
 if __name__ == "__main__":

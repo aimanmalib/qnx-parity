@@ -42,7 +42,12 @@ patterns = [
   ['(\b(?:time|duration|duration_ms|timestamp)=)"[^"]*"', '\1"0"'],
   ['(\b(?:time|duration_ms)[:=] ?)\d+(?:\.\d+)?(?:ms|s)?\b', '\g<1>0'],
   ['\b\d+(?:\.\d+)? ?(?:sec|secs|seconds|ms|µs|us|ns)\b', '<t>'],
+  # pytest names the machine that ran it; committed results must not.
+  ['\bhostname="[^"]*"', 'hostname="target"'],
 ]
+# Absolute paths into the recipe's source tree on the target (GoogleTest writes file="/…/src/x.cc")
+# become relative to the source root. {tree} is replaced with the escaped "<recipe>/src" folder name.
+source_prefix = "/[^\\s\"'<>:]*/{tree}/"
 
 [output]
 dir = "out"                    # local folder for run results: <dir>/<recipe>/<target>/

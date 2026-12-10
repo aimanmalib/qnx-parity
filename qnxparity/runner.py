@@ -82,7 +82,7 @@ def execute(recipe: Recipe, target: Target, stage: Path, log: Log, cache: Path) 
     results = stage / cfg["run"]["results_dir"]
     source.unpack(data, results)
     for path in sorted(p for p in results.rglob("*") if p.is_file()):
-        normalise.scrub_file(path)
+        normalise.scrub_file(path, f"{recipe.name}/{SRC}")
     meta = {"recipe": recipe.name, "rev": recipe.rev or "local", "format": recipe.format,
             "target": target.kind, "test_exit": done.rc, "files": files, "tool": __version__}
     (stage / cfg["run"]["fingerprint"]).write_text(before + "\n", encoding="utf-8")

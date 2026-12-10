@@ -1,0 +1,22 @@
+# GoogleTest (BSD-3-Clause) — the C++ test framework itself, with its upstream sample suites.
+# Each sample program writes GoogleTest's own XML report, so results are kept per TEST(), not per program.
+name = "googletest"
+
+[source]
+git = "https://github.com/google/googletest"
+rev = "52eb8108c5bdec04579160ae17225d66034bd723"   # tag v1.17.0
+
+[build]
+steps = [
+  "cmake -S . -B build -DBUILD_GMOCK=OFF -Dgtest_build_samples=ON",
+  "cmake --build build",
+]
+
+[test]
+# Every sample runs even when an earlier one fails; the step fails if any of them did.
+command = "mkdir -p results && rc=0 && for t in build/googletest/sample*_unittest; do ./$t --gtest_output=xml:results/${t##*/}.xml || rc=1; done; exit $rc"
+results = ["results/*.xml"]
+format = "junit"
+
+[target]
+needs = ["cmake", "make", "c++"]

@@ -1,0 +1,20 @@
+{
+  "recipe": "googletest",
+  "rev": "52eb8108c5bdec04579160ae17225d66034bd723",
+  "format": "junit",
+  "target": "ssh",
+  "test_exit": 0,
+  "files": [
+    "results/sample10_unittest.xml",
+    "results/sample1_unittest.xml",
+    "results/sample2_unittest.xml",
+    "results/sample3_unittest.xml",
+    "results/sample4_unittest.xml",
+    "results/sample5_unittest.xml",
+    "results/sample6_unittest.xml",
+    "results/sample7_unittest.xml",
+    "results/sample8_unittest.xml",
+    "results/sample9_unittest.xml"
+  ],
+  "tool": "0.1.0"
+}

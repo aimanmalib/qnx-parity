@@ -1,0 +1,2 @@
+# Exceptions for qnx-parity: one entry per test that fails (or is missing) only on QNX.
+# All 696 tests have the same outcome on QNX 8.0 and Linux, so nothing needs explaining.

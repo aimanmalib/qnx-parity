@@ -20,5 +20,20 @@ class NormaliseTest(unittest.TestCase):
             self.assertEqual(scrub(text), text)
 
 
+    def test_host_name_is_replaced(self):
+        xml = '<testsuite name="pytest" hostname="ip-10-0-0-7" errors="0">'
+        self.assertEqual(scrub(xml), '<testsuite name="pytest" hostname="target" errors="0">')
+
+    def test_paths_into_the_source_tree_become_relative(self):
+        xml = ('<testcase file="/tmp/qnx-parity-ab12/googletest/src/samples/s1.cc" line="7"/>'
+               '<failure message="/data/home/u/qnx-parity/googletest/src/samples/s1.cc:91&#x0A;x"/>')
+        self.assertEqual(scrub(xml, "googletest/src"),
+                         '<testcase file="samples/s1.cc" line="7"/><failure message="samples/s1.cc:91&#x0A;x"/>')
+
+    def test_other_paths_are_kept(self):
+        text = "/usr/include/stdio.h and /home/x/other/src/a.c"
+        self.assertEqual(scrub(text, "googletest/src"), text)
+
+
 if __name__ == "__main__":
     unittest.main()

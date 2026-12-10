@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="0" disabled="0" errors="0" time="0" timestamp="0" name="AllTests">
+  <testsuite name="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0" timestamp="0">
+    <testcase name="ReturnsFalseForNonPrimes/0" value_param="0x5584c2270cba" file="googletest/samples/sample7_unittest.cc" line="75" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+    <testcase name="ReturnsFalseForNonPrimes/1" value_param="0x5584c2273537" file="googletest/samples/sample7_unittest.cc" line="75" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+    <testcase name="ReturnsTrueForPrimes/0" value_param="0x5584c2270cba" file="googletest/samples/sample7_unittest.cc" line="84" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+    <testcase name="ReturnsTrueForPrimes/1" value_param="0x5584c2273537" file="googletest/samples/sample7_unittest.cc" line="84" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+    <testcase name="CanGetNextPrime/0" value_param="0x5584c2270cba" file="googletest/samples/sample7_unittest.cc" line="93" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+    <testcase name="CanGetNextPrime/1" value_param="0x5584c2273537" file="googletest/samples/sample7_unittest.cc" line="93" status="run" result="completed" time="0" timestamp="0" classname="OnTheFlyAndPreCalculated/PrimeTableTestSmpl7" />
+  </testsuite>
+</testsuites>

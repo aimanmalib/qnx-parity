@@ -1,0 +1,21 @@
+# more-itertools (MIT) — a pure-Python library with a pytest suite.
+# pytest runs from a virtual environment inside the recipe's own working folder on each target.
+name = "more-itertools"
+
+[source]
+git = "https://github.com/more-itertools/more-itertools"
+rev = "8c1a6ef241b51ff055e89219f050ccf4f15f37f6"   # tag v10.8.0
+
+[build]
+steps = [
+  "python3 -m venv .venv",
+  ".venv/bin/python -m pip install --quiet --disable-pip-version-check pytest==8.4.2",
+]
+
+[test]
+command = "PYTHONPATH=. .venv/bin/python -m pytest -p no:cacheprovider -o junit_family=xunit2 --junitxml=pytest.xml tests"
+results = ["pytest.xml"]
+format = "junit"
+
+[target]
+needs = ["python3"]

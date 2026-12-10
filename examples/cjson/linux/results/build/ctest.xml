@@ -4,7 +4,7 @@
 	failures="0"
 	disabled="0"
 	skipped="0"
-	hostname=""
+	hostname="target"
 	time="0"
 	timestamp="0"
 	>
@@ -62,27 +62,27 @@
 	</testcase>
 	<testcase name="parse_examples" classname="parse_examples" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:283:file_test1_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:284:file_test2_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:285:file_test3_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:286:file_test4_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:287:file_test5_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:288:file_test6_should_not_be_parsed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:289:file_test7_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:290:file_test8_should_be_parsed_and_printed:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_examples.c:291:file_test9_should_be_parsed_and_printed:PASS
+		<system-out>tests/parse_examples.c:283:file_test1_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:284:file_test2_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:285:file_test3_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:286:file_test4_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:287:file_test5_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:288:file_test6_should_not_be_parsed:PASS
+tests/parse_examples.c:289:file_test7_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:290:file_test8_should_be_parsed_and_printed:PASS
+tests/parse_examples.c:291:file_test9_should_be_parsed_and_printed:PASS
 /tmp/a058w/qnx-...
 [This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
 </system-out>
 	</testcase>
 	<testcase name="parse_number" classname="parse_number" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:123:parse_number_should_parse_zero:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:124:parse_number_should_parse_negative_integers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:125:parse_number_should_parse_positive_integers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:126:parse_number_should_parse_positive_reals:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:127:parse_number_should_parse_negative_reals:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_number.c:128:parse_number_should_parse_big_numbers:PASS
+		<system-out>tests/parse_number.c:123:parse_number_should_parse_zero:PASS
+tests/parse_number.c:124:parse_number_should_parse_negative_integers:PASS
+tests/parse_number.c:125:parse_number_should_parse_positive_integers:PASS
+tests/parse_number.c:126:parse_number_should_parse_positive_reals:PASS
+tests/parse_number.c:127:parse_number_should_parse_negative_reals:PASS
+tests/parse_number.c:128:parse_number_should_parse_big_numbers:PASS
 
 -----------------------
 6 Tests 0 Failures 0 Ignored 
@@ -91,8 +91,8 @@ OK
 	</testcase>
 	<testcase name="parse_hex4" classname="parse_hex4" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_hex4.c:70:parse_hex4_should_parse_all_combinations:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_hex4.c:71:parse_hex4_should_parse_mixed_case:PASS
+		<system-out>tests/parse_hex4.c:70:parse_hex4_should_parse_all_combinations:PASS
+tests/parse_hex4.c:71:parse_hex4_should_parse_mixed_case:PASS
 
 -----------------------
 2 Tests 0 Failures 0 Ignored 
@@ -101,12 +101,12 @@ OK
 	</testcase>
 	<testcase name="parse_string" classname="parse_string" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:128:parse_string_should_parse_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:129:parse_string_should_parse_utf16_surrogate_pairs:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:130:parse_string_should_not_parse_non_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:131:parse_string_should_not_parse_invalid_backslash:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:132:parse_string_should_parse_bug_94:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_string.c:133:parse_string_should_not_overflow_with_closing_backslash:PASS
+		<system-out>tests/parse_string.c:128:parse_string_should_parse_strings:PASS
+tests/parse_string.c:129:parse_string_should_parse_utf16_surrogate_pairs:PASS
+tests/parse_string.c:130:parse_string_should_not_parse_non_strings:PASS
+tests/parse_string.c:131:parse_string_should_not_parse_invalid_backslash:PASS
+tests/parse_string.c:132:parse_string_should_parse_bug_94:PASS
+tests/parse_string.c:133:parse_string_should_not_overflow_with_closing_backslash:PASS
 
 -----------------------
 6 Tests 0 Failures 0 Ignored 
@@ -115,10 +115,10 @@ OK
 	</testcase>
 	<testcase name="parse_array" classname="parse_array" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_array.c:162:parse_array_should_parse_empty_arrays:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_array.c:163:parse_array_should_parse_arrays_with_one_element:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_array.c:164:parse_array_should_parse_arrays_with_multiple_elements:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_array.c:165:parse_array_should_not_parse_non_arrays:PASS
+		<system-out>tests/parse_array.c:162:parse_array_should_parse_empty_arrays:PASS
+tests/parse_array.c:163:parse_array_should_parse_arrays_with_one_element:PASS
+tests/parse_array.c:164:parse_array_should_parse_arrays_with_multiple_elements:PASS
+tests/parse_array.c:165:parse_array_should_not_parse_non_arrays:PASS
 
 -----------------------
 4 Tests 0 Failures 0 Ignored 
@@ -127,10 +127,10 @@ OK
 	</testcase>
 	<testcase name="parse_object" classname="parse_object" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_object.c:171:parse_object_should_parse_empty_objects:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_object.c:172:parse_object_should_not_parse_non_objects:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_object.c:173:parse_object_should_parse_objects_with_multiple_elements:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_object.c:174:parse_object_should_parse_objects_with_one_element:PASS
+		<system-out>tests/parse_object.c:171:parse_object_should_parse_empty_objects:PASS
+tests/parse_object.c:172:parse_object_should_not_parse_non_objects:PASS
+tests/parse_object.c:173:parse_object_should_parse_objects_with_multiple_elements:PASS
+tests/parse_object.c:174:parse_object_should_parse_objects_with_one_element:PASS
 
 -----------------------
 4 Tests 0 Failures 0 Ignored 
@@ -139,13 +139,13 @@ OK
 	</testcase>
 	<testcase name="parse_value" classname="parse_value" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:104:parse_value_should_parse_null:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:105:parse_value_should_parse_true:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:106:parse_value_should_parse_false:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:107:parse_value_should_parse_number:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:108:parse_value_should_parse_string:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:109:parse_value_should_parse_array:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_value.c:110:parse_value_should_parse_object:PASS
+		<system-out>tests/parse_value.c:104:parse_value_should_parse_null:PASS
+tests/parse_value.c:105:parse_value_should_parse_true:PASS
+tests/parse_value.c:106:parse_value_should_parse_false:PASS
+tests/parse_value.c:107:parse_value_should_parse_number:PASS
+tests/parse_value.c:108:parse_value_should_parse_string:PASS
+tests/parse_value.c:109:parse_value_should_parse_array:PASS
+tests/parse_value.c:110:parse_value_should_parse_object:PASS
 
 -----------------------
 7 Tests 0 Failures 0 Ignored 
@@ -154,9 +154,9 @@ OK
 	</testcase>
 	<testcase name="print_string" classname="print_string" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_string.c:73:print_string_should_print_empty_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_string.c:74:print_string_should_print_ascii:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_string.c:75:print_string_should_print_utf8:PASS
+		<system-out>tests/print_string.c:73:print_string_should_print_empty_strings:PASS
+tests/print_string.c:74:print_string_should_print_ascii:PASS
+tests/print_string.c:75:print_string_should_print_utf8:PASS
 
 -----------------------
 3 Tests 0 Failures 0 Ignored 
@@ -165,12 +165,12 @@ OK
 	</testcase>
 	<testcase name="print_number" classname="print_number" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:117:print_number_should_print_zero:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:118:print_number_should_print_negative_integers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:119:print_number_should_print_positive_integers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:120:print_number_should_print_positive_reals:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:121:print_number_should_print_negative_reals:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_number.c:105:print_number_should_print_non_number:IGNORE
+		<system-out>tests/print_number.c:117:print_number_should_print_zero:PASS
+tests/print_number.c:118:print_number_should_print_negative_integers:PASS
+tests/print_number.c:119:print_number_should_print_positive_integers:PASS
+tests/print_number.c:120:print_number_should_print_positive_reals:PASS
+tests/print_number.c:121:print_number_should_print_negative_reals:PASS
+tests/print_number.c:105:print_number_should_print_non_number:IGNORE
 
 -----------------------
 6 Tests 0 Failures 1 Ignored 
@@ -179,9 +179,9 @@ OK
 	</testcase>
 	<testcase name="print_array" classname="print_array" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_array.c:95:print_array_should_print_empty_arrays:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_array.c:96:print_array_should_print_arrays_with_one_element:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_array.c:97:print_array_should_print_arrays_with_multiple_elements:PASS
+		<system-out>tests/print_array.c:95:print_array_should_print_empty_arrays:PASS
+tests/print_array.c:96:print_array_should_print_arrays_with_one_element:PASS
+tests/print_array.c:97:print_array_should_print_arrays_with_multiple_elements:PASS
 
 -----------------------
 3 Tests 0 Failures 0 Ignored 
@@ -190,9 +190,9 @@ OK
 	</testcase>
 	<testcase name="print_object" classname="print_object" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_object.c:96:print_object_should_print_empty_objects:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_object.c:97:print_object_should_print_objects_with_one_element:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_object.c:98:print_object_should_print_objects_with_multiple_elements:PASS
+		<system-out>tests/print_object.c:96:print_object_should_print_empty_objects:PASS
+tests/print_object.c:97:print_object_should_print_objects_with_one_element:PASS
+tests/print_object.c:98:print_object_should_print_objects_with_multiple_elements:PASS
 
 -----------------------
 3 Tests 0 Failures 0 Ignored 
@@ -201,13 +201,13 @@ OK
 	</testcase>
 	<testcase name="print_value" classname="print_value" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:98:print_value_should_print_null:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:99:print_value_should_print_true:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:100:print_value_should_print_false:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:101:print_value_should_print_number:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:102:print_value_should_print_string:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:103:print_value_should_print_array:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/print_value.c:104:print_value_should_print_object:PASS
+		<system-out>tests/print_value.c:98:print_value_should_print_null:PASS
+tests/print_value.c:99:print_value_should_print_true:PASS
+tests/print_value.c:100:print_value_should_print_false:PASS
+tests/print_value.c:101:print_value_should_print_number:PASS
+tests/print_value.c:102:print_value_should_print_string:PASS
+tests/print_value.c:103:print_value_should_print_array:PASS
+tests/print_value.c:104:print_value_should_print_object:PASS
 
 -----------------------
 7 Tests 0 Failures 0 Ignored 
@@ -216,26 +216,26 @@ OK
 	</testcase>
 	<testcase name="misc_tests" classname="misc_tests" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:805:cjson_array_foreach_should_loop_over_arrays:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:806:cjson_array_foreach_should_not_dereference_null_pointer:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:807:cjson_get_object_item_should_get_object_items:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:808:cjson_get_object_item_case_sensitive_should_get_object_items:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:809:cjson_get_object_item_should_not_crash_with_array:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:810:cjson_get_object_item_case_sensitive_should_not_crash_with_array:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:811:typecheck_functions_should_check_type:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:812:cjson_should_not_parse_to_deeply_nested_jsons:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_tests.c:813:cj...
+		<system-out>tests/misc_tests.c:805:cjson_array_foreach_should_loop_over_arrays:PASS
+tests/misc_tests.c:806:cjson_array_foreach_should_not_dereference_null_pointer:PASS
+tests/misc_tests.c:807:cjson_get_object_item_should_get_object_items:PASS
+tests/misc_tests.c:808:cjson_get_object_item_case_sensitive_should_get_object_items:PASS
+tests/misc_tests.c:809:cjson_get_object_item_should_not_crash_with_array:PASS
+tests/misc_tests.c:810:cjson_get_object_item_case_sensitive_should_not_crash_with_array:PASS
+tests/misc_tests.c:811:typecheck_functions_should_check_type:PASS
+tests/misc_tests.c:812:cjson_should_not_parse_to_deeply_nested_jsons:PASS
+tests/misc_tests.c:813:cj...
 [This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
 </system-out>
 	</testcase>
 	<testcase name="parse_with_opts" classname="parse_with_opts" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:104:parse_with_opts_should_handle_null:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:105:parse_with_opts_should_handle_empty_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:106:parse_with_opts_should_handle_incomplete_json:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:107:parse_with_opts_should_require_null_if_requested:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:108:parse_with_opts_should_return_parse_end:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/parse_with_opts.c:109:parse_with_opts_should_parse_utf8_bom:PASS
+		<system-out>tests/parse_with_opts.c:104:parse_with_opts_should_handle_null:PASS
+tests/parse_with_opts.c:105:parse_with_opts_should_handle_empty_strings:PASS
+tests/parse_with_opts.c:106:parse_with_opts_should_handle_incomplete_json:PASS
+tests/parse_with_opts.c:107:parse_with_opts_should_require_null_if_requested:PASS
+tests/parse_with_opts.c:108:parse_with_opts_should_return_parse_end:PASS
+tests/parse_with_opts.c:109:parse_with_opts_should_parse_utf8_bom:PASS
 
 -----------------------
 6 Tests 0 Failures 0 Ignored 
@@ -244,40 +244,40 @@ OK
 	</testcase>
 	<testcase name="compare_tests" classname="compare_tests" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:196:cjson_compare_should_compare_null_pointer_as_not_equal:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:197:cjson_compare_should_compare_invalid_as_not_equal:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:198:cjson_compare_should_compare_numbers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:199:cjson_compare_should_compare_booleans:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:200:cjson_compare_should_compare_null:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:201:cjson_compare_should_not_accept_invalid_types:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:202:cjson_compare_should_compare_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:203:cjson_compare_should_compare_raw:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/compare_tests.c:204:cjson_compare_should_compare_arrays:PASS
+		<system-out>tests/compare_tests.c:196:cjson_compare_should_compare_null_pointer_as_not_equal:PASS
+tests/compare_tests.c:197:cjson_compare_should_compare_invalid_as_not_equal:PASS
+tests/compare_tests.c:198:cjson_compare_should_compare_numbers:PASS
+tests/compare_tests.c:199:cjson_compare_should_compare_booleans:PASS
+tests/compare_tests.c:200:cjson_compare_should_compare_null:PASS
+tests/compare_tests.c:201:cjson_compare_should_not_accept_invalid_types:PASS
+tests/compare_tests.c:202:cjson_compare_should_compare_strings:PASS
+tests/compare_tests.c:203:cjson_compare_should_compare_raw:PASS
+tests/compare_tests.c:204:cjson_compare_should_compare_arrays:PASS
 /tmp/a058w...
 [This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
 </system-out>
 	</testcase>
 	<testcase name="cjson_add" classname="cjson_add" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:429:cjson_add_null_should_add_null:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:430:cjson_add_null_should_fail_with_null_pointers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:431:cjson_add_null_should_fail_on_allocation_failure:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:433:cjson_add_true_should_add_true:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:434:cjson_add_true_should_fail_with_null_pointers:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:435:cjson_add_true_should_fail_on_allocation_failure:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:437:cjson_create_int_array_should_fail_on_allocation_failure:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:438:cjson_create_float_array_should_fail_on_allocation_failure:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/cjson_add.c:439:cjson_create_double_array_should_fail_on_allocati...
+		<system-out>tests/cjson_add.c:429:cjson_add_null_should_add_null:PASS
+tests/cjson_add.c:430:cjson_add_null_should_fail_with_null_pointers:PASS
+tests/cjson_add.c:431:cjson_add_null_should_fail_on_allocation_failure:PASS
+tests/cjson_add.c:433:cjson_add_true_should_add_true:PASS
+tests/cjson_add.c:434:cjson_add_true_should_fail_with_null_pointers:PASS
+tests/cjson_add.c:435:cjson_add_true_should_fail_on_allocation_failure:PASS
+tests/cjson_add.c:437:cjson_create_int_array_should_fail_on_allocation_failure:PASS
+tests/cjson_add.c:438:cjson_create_float_array_should_fail_on_allocation_failure:PASS
+tests/cjson_add.c:439:cjson_create_double_array_should_fail_on_allocati...
 [This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
 </system-out>
 	</testcase>
 	<testcase name="readme_examples" classname="readme_examples" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/readme_examples.c:253:create_monitor_should_create_a_monitor:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/readme_examples.c:254:create_monitor_with_helpers_should_create_a_monitor:PASS
+		<system-out>tests/readme_examples.c:253:create_monitor_should_create_a_monitor:PASS
+tests/readme_examples.c:254:create_monitor_with_helpers_should_create_a_monitor:PASS
 Checking monitor "Awesome 4K"
 Checking monitor "lame monitor"
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/readme_examples.c:255:supports_full_hd_should_check_for_full_hd_support:PASS
+tests/readme_examples.c:255:supports_full_hd_should_check_for_full_hd_support:PASS
 
 -----------------------
 3 Tests 0 Failures 0 Ignored 
@@ -286,13 +286,13 @@ OK
 	</testcase>
 	<testcase name="minify_tests" classname="minify_tests" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:165:cjson_minify_should_not_overflow_buffer:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:166:cjson_minify_should_minify_json:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:167:cjson_minify_should_remove_single_line_comments:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:168:cjson_minify_should_remove_multiline_comments:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:169:cjson_minify_should_remove_spaces:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:170:cjson_minify_should_not_modify_strings:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/minify_tests.c:171:cjson_minify_should_not_loop_infinitely:PASS
+		<system-out>tests/minify_tests.c:165:cjson_minify_should_not_overflow_buffer:PASS
+tests/minify_tests.c:166:cjson_minify_should_minify_json:PASS
+tests/minify_tests.c:167:cjson_minify_should_remove_single_line_comments:PASS
+tests/minify_tests.c:168:cjson_minify_should_remove_multiline_comments:PASS
+tests/minify_tests.c:169:cjson_minify_should_remove_spaces:PASS
+tests/minify_tests.c:170:cjson_minify_should_not_modify_strings:PASS
+tests/minify_tests.c:171:cjson_minify_should_not_loop_infinitely:PASS
 
 -----------------------
 7 Tests 0 Failures 0 Ignored 
@@ -372,13 +372,13 @@ OK
 	</testcase>
 	<testcase name="old_utils_tests" classname="old_utils_tests" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/old_utils_tests.c:218:json_pointer_tests:PASS
+		<system-out>tests/old_utils_tests.c:218:json_pointer_tests:PASS
 JSON Pointer construct
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/old_utils_tests.c:219:misc_tests:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/old_utils_tests.c:220:sort_tests:PASS
+tests/old_utils_tests.c:219:misc_tests:PASS
+tests/old_utils_tests.c:220:sort_tests:PASS
 JSON Merge Patch tests
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/old_utils_tests.c:221:merge_tests:PASS
-/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/old_utils_tests.c:222:generate_merge_tests:PASS
+tests/old_utils_tests.c:221:merge_tests:PASS
+tests/old_utils_tests.c:222:generate_merge_tests:PASS
 
 -----------------------
 5 Tests 0 Failures 0 Ignored 
@@ -387,7 +387,7 @@ OK
 	</testcase>
 	<testcase name="misc_utils_tests" classname="misc_utils_tests" time="0" status="run">
 		<properties/>
-		<system-out>/tmp/a058w/qnx-parity-dhzpy4_r/cjson/src/tests/misc_utils_tests.c:77:cjson_utils_functions_shouldnt_crash_with_null_pointers:PASS
+		<system-out>tests/misc_utils_tests.c:77:cjson_utils_functions_shouldnt_crash_with_null_pointers:PASS
 
 -----------------------
 1 Tests 0 Failures 0 Ignored 

@@ -51,10 +51,10 @@ middle of a run, which happens on shared lab machines, the run is marked invalid
 
 Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
 parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), the comparison
-engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), and the
-recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)). Next: recipes for real
-upstream projects, with results from a real QNX 8.0 target committed under `examples/` together with the
-target fingerprint.
+engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), the
+recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), and three upstream recipes
+(cJSON, GoogleTest, more-itertools) with real QNX 8.0 and Linux results committed under
+[`examples/`](examples/README.md). Next: the `check` gate for CI on committed results, and a tutorial.
 
 ## Recipes
 

@@ -10,3 +10,8 @@
 - `run`: TOML recipes pinned to a commit, a local Linux target and an SSH target for QNX 8.0 (`tar` over
   SSH, own PATH, `nice`, per-step limit, fingerprint before and after), run folders that `compare` reads,
   durations removed from results and logs (decision record 0004).
+- Recipes for cJSON (CTest), GoogleTest samples (GoogleTest XML, one result per `TEST()`) and
+  more-itertools (pytest in a virtual environment on each target), with real QNX 8.0 and Linux results
+  in `examples/` and a summary table generated from them (decision records 0005 and 0006).
+- `run` also removes machine names (`hostname="…"`) and absolute paths into the recipe's working folder
+  from result files.
