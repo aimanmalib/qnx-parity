@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226" role="img" aria-label="parity gate over committed QNX 8.0 results">
+<title>parity gate over committed QNX 8.0 results</title>
+<rect width="640" height="226" rx="10" fill="#101b18"/>
+<path d="M0 10a10 10 0 0 1 10-10h620a10 10 0 0 1 10 10v20H0z" fill="#182824"/>
+<circle cx="18" cy="15" r="5" fill="#e0705c"/>
+<circle cx="36" cy="15" r="5" fill="#e8a23a"/>
+<circle cx="54" cy="15" r="5" fill="#7fb6a4"/>
+<text x="320" y="19" fill="#7f958d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">parity gate over committed QNX 8.0 results</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<text x="18" y="63" fill="#e8a23a">$ qnx-parity check examples/*/ --strict</text>
+<text x="18" y="83" fill="#d9e4df">cjson: qnx-only-fail 1, both-pass 21</text>
+<text x="18" y="103" fill="#d9e4df">result: no unexplained difference (exit 0)</text>
+<text x="18" y="123" fill="#d9e4df">googletest: both-fail 1, both-pass 52</text>
+<text x="18" y="143" fill="#d9e4df">result: no unexplained difference (exit 0)</text>
+<text x="18" y="163" fill="#d9e4df">more-itertools: both-pass 696</text>
+<text x="18" y="183" fill="#d9e4df">result: no unexplained difference (exit 0)</text>
+<text x="18" y="203" fill="#d9e4df">checked 3 folders, 0 not clean (exit 0)</text>
+</g></svg>

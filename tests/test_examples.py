@@ -58,8 +58,10 @@ class ExamplesTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("examples_table", ROOT / "scripts" / "examples_table.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        self.assertEqual(mod.current(), mod.table(),
-                         "examples/README.md is out of date: python3 scripts/examples_table.py --write")
+        for readme, prefix in mod.READMES.items():
+            with self.subTest(readme=str(readme.relative_to(ROOT))):
+                self.assertEqual(mod.current(readme), mod.table(prefix),
+                                 f"{readme.relative_to(ROOT)} is out of date: python3 scripts/examples_table.py --write")
 
 
 if __name__ == "__main__":

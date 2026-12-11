@@ -18,3 +18,8 @@
 - `check` takes several folders and writes one JUnit report for CI, requires a target fingerprint on
   both runs, and runs on `examples/` in GitHub Actions; `docs/ci.md` shows a port project how to keep
   QNX results in its repository and gate pull requests on them (decision record 0007).
+- `docs/tutorial.md`: a step-by-step codelab built on the real cJSON run, from recipe to CI gate. The README
+  names the QNX-specific files and functions, lists the QNX target, toolchain and versions used, and carries
+  the examples table, generated from the committed results like the one in `examples/README.md`.
+- `scripts/demo-explain.sh` replays the explain loop on the committed cJSON results for the docs images;
+  issue and pull request templates and a code of conduct under `.github/`.

@@ -20,6 +20,13 @@ class TermSvgTest(unittest.TestCase):
         self.assertIn("  &lt;command", svg)
         self.assertNotIn("<x>", svg)
 
+    def test_exit_lines_and_comments_are_coloured(self):
+        t = term_svg.THEME
+        self.assertEqual(term_svg.colour("[exit 0]", t), t["ok"])
+        self.assertEqual(term_svg.colour("[exit 1]", t), t["bad"])
+        self.assertEqual(term_svg.colour("# a note", t), t["dim"])
+        self.assertEqual(term_svg.colour("$ qnx-parity check x", t), t["prompt"])
+
     def test_capture_drops_durations(self):
         code = "print('Ran 3 tests in 0.512s'); print('x in 12s')"
         lines = term_svg.capture([sys.executable, "-c", code], tail=0)

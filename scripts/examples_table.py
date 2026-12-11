@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the summary table in examples/README.md from the committed example results.
+"""Build the summary table in examples/README.md and README.md from the committed example results.
 
 Usage: python3 scripts/examples_table.py [--write]
 
-Without --write the table is printed. With --write the block between the table markers in
-examples/README.md is replaced. tests/test_examples.py fails when the README table and the
-committed results disagree, so every number in the table comes from the results themselves.
+Without --write the table is printed. With --write the block between the table markers in each
+README is replaced. tests/test_examples.py fails when a README table and the committed results
+disagree, so every number in the table comes from the results themselves.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = ROOT / "examples"
 README = EXAMPLES / "README.md"
+# Each README that carries the table, with the prefix its links need to reach examples/<name>/.
+READMES = {README: "", ROOT / "README.md": "examples/"}
 BEGIN, END = "<!-- table:begin -->", "<!-- table:end -->"
 NEEDS_REASON = ("qnx-only-fail", "missing-on-qnx")
 
@@ -48,30 +50,30 @@ def summary(folder: Path) -> dict:
     }
 
 
-def table() -> str:
+def table(prefix: str = "") -> str:
     rows = ["| Recipe | Upstream commit | Results | Tests | Pass on both | Fail on both (upstream baseline) "
             "| QNX-only, explained | Unexplained |",
             "|---|---|---|---:|---:|---:|---:|---:|"]
     for folder in folders():
         s = summary(folder)
-        rows.append(f"| [{s['name']}]({s['name']}/REPORT.md) | [`{s['rev']}`]({s['url']}) | {s['format']} "
+        rows.append(f"| [{s['name']}]({prefix}{s['name']}/REPORT.md) | [`{s['rev']}`]({s['url']}) | {s['format']} "
                     f"| {s['tests']} | {s['both_pass']} | {s['both_fail']} | {s['explained']} | {s['unexplained']} |")
     return "\n".join(rows)
 
 
-def current() -> str:
-    text = README.read_text(encoding="utf-8")
+def current(readme: Path = README) -> str:
+    text = readme.read_text(encoding="utf-8")
     return text.split(BEGIN, 1)[1].split(END, 1)[0].strip()
 
 
 def main(argv: list[str]) -> int:
-    new = table()
     if "--write" not in argv:
-        print(new)
+        print(table())
         return 0
-    text = README.read_text(encoding="utf-8")
-    head, rest = text.split(BEGIN, 1)
-    README.write_text(f"{head}{BEGIN}\n{new}\n{END}{rest.split(END, 1)[1]}", encoding="utf-8")
+    for readme, prefix in READMES.items():
+        text = readme.read_text(encoding="utf-8")
+        head, rest = text.split(BEGIN, 1)
+        readme.write_text(f"{head}{BEGIN}\n{table(prefix)}\n{END}{rest.split(END, 1)[1]}", encoding="utf-8")
     return 0
 
 

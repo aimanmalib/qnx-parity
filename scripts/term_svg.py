@@ -38,9 +38,11 @@ def capture(cmd: list[str], tail: int, strip: list[str] = ()) -> list[str]:
 def colour(line: str, t: dict) -> str:
     if line.startswith("$ "):
         return t["prompt"]
-    if line.strip() in ("OK",) or line.startswith("OK "):
+    if line.strip() in ("OK", "[exit 0]") or line.startswith("OK "):
         return t["ok"]
-    if re.match(r"(FAILED|ERROR|Traceback)", line):
+    if line.startswith("# "):
+        return t["dim"]
+    if re.match(r"(FAILED|ERROR|Traceback|\[exit [1-9])", line):
         return t["bad"]
     return t["fg"]
 

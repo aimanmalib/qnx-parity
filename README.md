@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-101b18" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/python-3.11%2B%20stdlib%20only-101b18" alt="Python 3.11 or newer, standard library only"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"></p>
 
 <p align="center"><b>Upstream test suites on QNX 8.0, compared with Linux test by test</b> · <i>setiap ujian yang gagal di QNX mesti ada sebab bertulis</i><br>
-<a href="#see-it-run">Terminal demo</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="#see-it-run">Terminal demo</a> · <a href="#build-and-run">Build and run</a> · <a href="docs/tutorial.md">Tutorial</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#results-on-qnx-80">Results</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.
@@ -47,6 +47,40 @@ no reason, and it can also fail when a reason has gone stale because the test no
 Each run also records a target fingerprint before and after. If the target reboots or changes in the
 middle of a run, which happens on shared lab machines, the run is marked invalid instead of compared.
 
+## QNX connection
+
+qnx-parity is a host tool whose whole job is testing software for QNX 8.0. These are the parts that
+exist because of QNX, with the files and functions to look at:
+
+| What | Where |
+|---|---|
+| Reaching a QNX 8.0 target over SSH as an ordinary user. A non-interactive session on the QNX quick-start target image starts with `PATH=/proc/boot:/system/bin`, without `/usr/bin`, so every command is wrapped with the tool's own `PATH`. | `SshTarget.wrap()` and `SshTarget.shell()` in [`qnxparity/targets/ssh.py`](qnxparity/targets/ssh.py); `[target] path` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml) |
+| Moving sources and results without `rsync`, which the target does not have: `tar` streams over the SSH channel, into one working folder, with no root access. | `Target.send()`, `Target.matches()` and `Target.fetch()` in [`qnxparity/targets/base.py`](qnxparity/targets/base.py) |
+| Detecting a reboot in the middle of a run on a QNX target, which has no `date` and no Linux boot id: `uname -a` plus the `BootTime` line of `pidin info`, read before and after. | `[fingerprint] commands` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml); `Target.fingerprint()` and `RunInvalid` in [`qnxparity/targets/base.py`](qnxparity/targets/base.py) |
+| Building upstream code on the target with the native QNX clang toolchain, with each recipe's build options chosen so both systems build the same tree without patches. | [`recipes/`](recipes/), with the reasons in [ADR 0005](docs/decisions/0005-first-upstream-recipe-cjson.md) and [ADR 0006](docs/decisions/0006-second-and-third-recipes.md) |
+| Real output from QNX 8.0: result files and the target fingerprint, which starts with `QNX qnx-target 8.0.0`. | `examples/*/qnx/` (for example [`examples/cjson/qnx/fingerprint.txt`](examples/cjson/qnx/fingerprint.txt)) |
+| Keeping QNX timing figures out of everything the tool writes, because the license does not allow publishing benchmark results. | `[normalise] patterns` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml); `scrub()` in [`qnxparity/normalise.py`](qnxparity/normalise.py) |
+
+## Results on QNX 8.0
+
+Three upstream suites, run on a QNX 8.0 target and on Linux from the same pinned commit. The table is
+generated from the committed results by `python3 scripts/examples_table.py --write`, and a unit test fails
+if it goes out of date.
+
+<!-- table:begin -->
+| Recipe | Upstream commit | Results | Tests | Pass on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
+|---|---|---|---:|---:|---:|---:|---:|
+| [cjson](examples/cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
+| [googletest](examples/googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |
+| [more-itertools](examples/more-itertools/REPORT.md) | [`8c1a6ef`](https://github.com/more-itertools/more-itertools/tree/8c1a6ef241b51ff055e89219f050ccf4f15f37f6) | junit (1 file) | 696 | 696 | 0 | 0 | 0 |
+<!-- table:end -->
+
+The one QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
+starts with. The evidence from both systems is in [`examples/cjson/exceptions.toml`](examples/cjson/exceptions.toml),
+and the [tutorial](docs/tutorial.md) walks through finding it.
+
+<p align="center"><img src="docs/media/check-examples.svg" width="600" alt="Terminal: qnx-parity check over the three committed example folders, each with no unexplained difference, exit 0"></p>
+
 ## Status
 
 Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
@@ -55,7 +89,8 @@ engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptio
 recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), and three upstream recipes
 (cJSON, GoogleTest, more-itertools) with real QNX 8.0 and Linux results committed under
 [`examples/`](examples/README.md), and the `check` gate that CI runs on those committed results
-([docs/ci.md](docs/ci.md)). Next: a tutorial.
+([docs/ci.md](docs/ci.md)), and a step-by-step [tutorial](docs/tutorial.md) built on the real cJSON run.
+Next: a short demo video.
 
 ## Recipes
 
@@ -132,9 +167,22 @@ suite runs on two systems, and each is covered by a test on real runner output i
 These mappings live in `qnxparity/defaults.toml`, not in code. Decision record:
 [0002](docs/decisions/0002-result-model-and-parsers.md).
 
-## Quick start
+## Build and run
 
-You need Python 3.11 or newer on a Linux or macOS host, plus `git`, `ssh` and `tar` for target runs. There are no third-party packages.
+**Host.** Python 3.11 or newer on Linux or macOS, plus `git`, `ssh` and `tar` for target runs, and whatever
+each recipe builds with for the Linux reference (`cmake`, `make` and a C/C++ compiler for the C and C++
+examples). There are no third-party Python packages.
+
+**QNX target used for the committed results.** QNX Software Development Platform 8.0, quick-start target
+image (QSTI) for x86_64, running in QEMU with KVM. Everything is built on the target with its native
+toolchain: clang 22.1.8 (`x86_64-pc-qnx`) as `cc` and `c++`, CMake 4.4.2, GNU make 4.4.1 and Python 3.14
+for the pytest suite. The tool logs in as an ordinary user with an SSH key; it needs no root access and
+installs nothing outside its working folder (`$HOME/qnx-parity` on the target).
+
+**Linux reference.** x86_64 Ubuntu (kernel 6.8), with the host's own compilers and Python 3.14 for the
+pytest suite.
+
+### Quick start
 
 ```sh
 git clone https://github.com/aimanmalib/qnx-parity.git
@@ -151,15 +199,24 @@ has no reason, `2` means an exception is stale (with `--strict`), `3` means the 
 
 ## See it run
 
+The explain loop on the real cJSON results, with the written reason removed first: `check` fails, `explain --draft`
+writes an empty entry, a person writes the reason, and `check` passes.
+
+<p align="center"><img src="docs/media/explain-loop.svg" width="760" alt="Terminal: check fails with exit 1, explain --draft writes an empty entry, the reason is written, and check passes with exit 0"></p>
+
 <p align="center"><img src="docs/media/host-gate.svg" width="560" alt="Terminal output of the host unit tests: every test passes, with no network and no QNX target"></p>
 
-Both terminal images are produced from real command output by [`scripts/term_svg.py`](scripts/term_svg.py),
+All terminal images are produced from real command output by [`scripts/term_svg.py`](scripts/term_svg.py),
 which drops any per-test durations before writing the image:
 
 ```sh
 python3 scripts/term_svg.py docs/media/cli-help.svg --title "qnx-parity --help" --show "qnx-parity --help" -- python3 -m qnxparity --help
 python3 scripts/term_svg.py docs/media/host-gate.svg --title "host tests: no network, no QNX target" \
   --show "python3 -m unittest discover -s tests -v" --strip ' \(tests\.[^)]*\)' --tail 18 -- python3 -m unittest discover -s tests -t . -v
+python3 scripts/term_svg.py docs/media/explain-loop.svg --title "the explain loop on real cJSON results" \
+  --show "bash scripts/demo-explain.sh" -- bash scripts/demo-explain.sh
+python3 scripts/term_svg.py docs/media/check-examples.svg --title "parity gate over committed QNX 8.0 results" \
+  --show "qnx-parity check examples/*/ --strict" -- bash -c 'python3 -m qnxparity check examples/*/ --strict'
 ```
 
 ## Tests
@@ -186,6 +243,12 @@ qnx-parity menjalankan suite ujian huluan di sasaran QNX 8.0 melalui SSH dan di 
 kemudian membanding keputusan ujian demi ujian. Setiap ujian yang gagal hanya di QNX mesti ada sebab
 bertulis dalam fail pengecualian; alat ini gagal bila ada perbezaan tanpa sebab. Dokumentasi penuh dalam
 bahasa Inggeris.
+
+## Work with Sasa Teguh
+
+I built this project. I run [Sasa Teguh](https://sasateguh.com), a studio in Malaysia that builds websites found on Google and in AI answers, and sets up systems like this one for businesses.
+
+[Book a call](https://sasateguh.com/book) · hello@sasateguh.com · [More from Sasa Teguh](https://github.com/sasateguh)
 
 ## License
 

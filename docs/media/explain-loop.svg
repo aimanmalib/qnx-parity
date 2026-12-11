@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="586" viewBox="0 0 808 586" role="img" aria-label="the explain loop on real cJSON results">
+<title>the explain loop on real cJSON results</title>
+<rect width="808" height="586" rx="10" fill="#101b18"/>
+<path d="M0 10a10 10 0 0 1 10-10h788a10 10 0 0 1 10 10v20H0z" fill="#182824"/>
+<circle cx="18" cy="15" r="5" fill="#e0705c"/>
+<circle cx="36" cy="15" r="5" fill="#e8a23a"/>
+<circle cx="54" cy="15" r="5" fill="#7fb6a4"/>
+<text x="404" y="19" fill="#7f958d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">the explain loop on real cJSON results</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+<text x="18" y="63" fill="#e8a23a">$ bash scripts/demo-explain.sh</text>
+<text x="18" y="83" fill="#e8a23a">$ qnx-parity check cjson</text>
+<text x="18" y="103" fill="#d9e4df">cjson: qnx-only-fail 1, both-pass 21</text>
+<text x="18" y="123" fill="#d9e4df">  no reason: misc_tests (qnx-only-fail, linux=pass, qnx=fail)</text>
+<text x="18" y="143" fill="#d9e4df">result: 1 difference(s) without a reason (exit 1)</text>
+<text x="18" y="163" fill="#e0705c">[exit 1]</text>
+<text x="18" y="183" fill="#d9e4df"></text>
+<text x="18" y="203" fill="#e8a23a">$ qnx-parity explain cjson --draft</text>
+<text x="18" y="223" fill="#d9e4df">explain: drafted 1 entry in cjson/exceptions.toml; fill in class and reason</text>
+<text x="18" y="243" fill="#d9e4df">cjson: qnx-only-fail 1, both-pass 21</text>
+<text x="18" y="263" fill="#d9e4df">  no reason: misc_tests (qnx-only-fail, linux=pass, qnx=fail)</text>
+<text x="18" y="283" fill="#d9e4df">  incomplete: line 6: misc_tests: class is empty</text>
+<text x="18" y="303" fill="#d9e4df">result: 1 difference(s) without a reason (exit 1)</text>
+<text x="18" y="323" fill="#e0705c">[exit 1]</text>
+<text x="18" y="343" fill="#d9e4df"></text>
+<text x="18" y="363" fill="#e8a23a">$ grep -A2 &quot;^match&quot; cjson/exceptions.toml</text>
+<text x="18" y="383" fill="#d9e4df">match = &quot;misc_tests&quot;</text>
+<text x="18" y="403" fill="#d9e4df">class = &quot;&quot;   # upstream-baseline | platform-difference | port-gap | environment</text>
+<text x="18" y="423" fill="#d9e4df">reason = &quot;&quot;</text>
+<text x="18" y="443" fill="#d9e4df"></text>
+<text x="18" y="463" fill="#7f958d"># a person investigates and writes the class and reason (see examples/cjson/exceptions.toml)</text>
+<text x="18" y="483" fill="#d9e4df"></text>
+<text x="18" y="503" fill="#e8a23a">$ qnx-parity check cjson --strict</text>
+<text x="18" y="523" fill="#d9e4df">cjson: qnx-only-fail 1, both-pass 21</text>
+<text x="18" y="543" fill="#d9e4df">result: no unexplained difference (exit 0)</text>
+<text x="18" y="563" fill="#7fb6a4">[exit 0]</text>
+</g></svg>
