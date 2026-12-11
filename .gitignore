@@ -3,3 +3,10 @@ __pycache__/
 /out/
 /.venv/
 .env
+# Demo video: takes, voice cache, renders and the generated page stay local; video/JANA.json records the mp4's sha256
+/video/work/
+/video/assets/
+/video/out/
+/video/index.html
+/video/*.mp4
+/video/.hyperframes/

@@ -1,0 +1,21 @@
+# Steps of the demo video's terminal take (video/record.sh plays them). One command per line,
+# "@pause N" waits on camera, "@note TEXT" prints a dim comment. Every command really runs.
+@pause 1
+ssh -F ssh_config qnx-target uname -a
+qnx-parity run recipes/cjson.toml --target ssh:qnx-target --ssh-config ssh_config
+@mark linux
+qnx-parity run recipes/cjson.toml --target local
+qnx-parity compare out/cjson
+@pause 3
+@mark explain
+qnx-parity explain out/cjson --draft
+@pause 2
+@mark reason
+@note the reason written after investigating on both systems (examples/cjson/exceptions.toml)
+cp examples/cjson/exceptions.toml out/cjson/exceptions.toml
+sed -n '6,$p' out/cjson/exceptions.toml
+qnx-parity check out/cjson --strict
+@pause 2
+@mark ci
+qnx-parity check examples/*/ --strict
+@pause 3

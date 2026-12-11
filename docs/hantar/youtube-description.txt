@@ -1,0 +1,10 @@
+qnx-parity runs an open-source project's own test suite on a QNX 8.0 target over SSH, runs the same suite on Linux as the reference, and compares the two test by test. Every test that fails only on QNX needs a written, classed reason in exceptions.toml; the check fails when a difference has no reason or when an old reason has gone stale.
+
+In this video, a real run: cJSON built with the QNX target's own clang and tested with CTest, the same commit on a Linux host, the comparison, the drafted exception, the investigated reason, and the CI gate that works on committed results without a QNX target. Recorded on a QNX 8.0 quick-start target image (x86_64, QEMU).
+
+Code (Apache-2.0, Python standard library only): https://github.com/aimanmalib/qnx-parity
+Tutorial: https://github.com/aimanmalib/qnx-parity/blob/main/docs/tutorial.md
+Results on QNX 8.0 and Linux: https://github.com/aimanmalib/qnx-parity/blob/main/examples/README.md
+
+Entry in the QNX Global Hackathon 2026, Developer Tooling & Host Tools.
+QNX is a trademark of BlackBerry Limited. cJSON, GoogleTest and more-itertools are the work of their own authors.

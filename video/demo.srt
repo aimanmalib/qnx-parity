@@ -1,0 +1,192 @@
+1
+00:00:00,550 --> 00:00:03,480
+A port to QNX usually reports one number: how
+
+2
+00:00:03,490 --> 00:00:05,470
+many upstream tests pass.
+
+3
+00:00:05,480 --> 00:00:08,380
+It does not say which failures happen only on
+
+4
+00:00:08,390 --> 00:00:09,730
+QNX, or why.
+
+5
+00:00:10,750 --> 00:00:14,380
+qnx-parity runs a project's own test suite on a
+
+6
+00:00:14,390 --> 00:00:16,100
+QNX 8.0 target over SSH,
+
+7
+00:00:16,110 --> 00:00:18,250
+runs the same suite on Linux,
+
+8
+00:00:18,260 --> 00:00:20,180
+and compares the two,
+
+9
+00:00:20,190 --> 00:00:21,850
+test by test.
+
+10
+00:00:24,450 --> 00:00:25,080
+This is a real run.
+
+11
+00:00:25,090 --> 00:00:27,620
+It builds cJSON on the QNX target with the
+
+12
+00:00:27,630 --> 00:00:28,740
+target's own clang,
+
+13
+00:00:28,750 --> 00:00:30,170
+runs CTest there,
+
+14
+00:00:30,180 --> 00:00:32,350
+and brings the results back.
+
+15
+00:00:44,350 --> 00:00:45,840
+Then the same commit on Linux.
+
+16
+00:00:45,850 --> 00:00:48,240
+Twenty-one tests pass on both.
+
+17
+00:00:48,250 --> 00:00:49,400
+One fails only on QNX,
+
+18
+00:00:49,410 --> 00:00:50,710
+and nobody has said why,
+
+19
+00:00:50,720 --> 00:00:52,410
+so the exit code is one.
+
+20
+00:00:53,350 --> 00:00:54,830
+explain drafts an entry for it.
+
+21
+00:00:54,840 --> 00:00:56,910
+An empty entry explains nothing,
+
+22
+00:00:56,920 --> 00:00:58,690
+so the check still fails.
+
+23
+00:00:59,150 --> 00:01:00,970
+The reason is the part a person writes.
+
+24
+00:01:00,980 --> 00:01:04,870
+The crashing test recurses up to ten thousand levels
+
+25
+00:01:04,880 --> 00:01:05,480
+deep.
+
+26
+00:01:05,110 --> 00:01:06,870
+That needs a bigger stack than a QNX process
+
+27
+00:01:06,880 --> 00:01:07,670
+starts with.
+
+28
+00:01:07,680 --> 00:01:10,540
+On Linux, the same program crashes too when its
+
+29
+00:01:10,550 --> 00:01:11,770
+stack is small.
+
+30
+00:01:18,550 --> 00:01:20,260
+With the class and the reason written,
+
+31
+00:01:20,270 --> 00:01:21,390
+the check passes.
+
+32
+00:01:21,400 --> 00:01:22,670
+If the test ever passes again,
+
+33
+00:01:22,680 --> 00:01:24,130
+the old reason goes stale,
+
+34
+00:01:24,140 --> 00:01:26,210
+and strict mode fails.
+
+35
+00:01:26,550 --> 00:01:29,240
+Three upstream suites so far: cJSON with CTest,
+
+36
+00:01:29,250 --> 00:01:30,610
+GoogleTest's own samples,
+
+37
+00:01:30,620 --> 00:01:33,090
+and more-itertools with pytest.
+
+38
+00:01:33,100 --> 00:01:33,700
+771 tests.
+
+39
+00:01:33,470 --> 00:01:37,010
+One difference, explained.
+
+40
+00:01:38,350 --> 00:01:40,490
+It is made for the QNX quick-start target.
+
+41
+00:01:40,500 --> 00:01:41,840
+It sets its own PATH,
+
+42
+00:01:41,850 --> 00:01:44,950
+sends files as tar streams because there is no
+
+43
+00:01:44,960 --> 00:01:46,500
+rsync, needs no root,
+
+44
+00:01:46,510 --> 00:01:49,490
+and refuses a run if the target rebooted in
+
+45
+00:01:49,500 --> 00:01:50,410
+the middle.
+
+46
+00:01:51,350 --> 00:01:52,940
+CI never needs a QNX target.
+
+47
+00:01:52,950 --> 00:01:56,840
+check reads the committed results and fails any pull
+
+48
+00:01:56,850 --> 00:02:00,450
+request that adds a failure without a reason.
+

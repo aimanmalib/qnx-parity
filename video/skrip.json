@@ -1,0 +1,27 @@
+{
+ "_nota": "Spoken lines of the demo video. sari = caption on screen, baca = text read aloud (spelled-out names and numbers). Every claim traces to a committed file: examples/*/, examples/cjson/exceptions.toml, qnxparity/targets/ssh.py, qnxparity/defaults.toml, docs/ci.md. No timing figure from the target is spoken or shown.",
+ "baris": [
+  {"id": "kait", "sari": "A port to QNX usually reports one number: how many upstream tests pass. It does not say which failures happen only on QNX, or why.",
+   "baca": "A port to Q N X usually reports one number: how many upstream tests pass. It does not say which failures happen only on Q N X, or why."},
+  {"id": "apa", "sari": "qnx-parity runs a project's own test suite on a QNX 8.0 target over SSH, runs the same suite on Linux, and compares the two, test by test.",
+   "baca": "Q N X parity runs a project's own test suite on a Q N X eight point oh target over S S H, runs the same suite on Linux, and compares the two, test by test."},
+  {"id": "qnx", "sari": "This is a real run. It builds cJSON on the QNX target with the target's own clang, runs CTest there, and brings the results back.",
+   "baca": "This is a real run. It builds C JSON on the Q N X target with the target's own clang, runs C Test there, and brings the results back."},
+  {"id": "linux", "sari": "Then the same commit on Linux. Twenty-one tests pass on both. One fails only on QNX, and nobody has said why, so the exit code is one.",
+   "baca": "Then the same commit on Linux. Twenty-one tests pass on both. One fails only on Q N X, and nobody has said why, so the exit code is one."},
+  {"id": "draft", "sari": "explain drafts an entry for it. An empty entry explains nothing, so the check still fails.",
+   "baca": "Explain drafts an entry for it. An empty entry explains nothing, so the check still fails."},
+  {"id": "sebab", "sari": "The reason is the part a person writes. The crashing test recurses up to ten thousand levels deep. That needs a bigger stack than a QNX process starts with. On Linux, the same program crashes too when its stack is small.",
+   "baca": "The reason is the part a person writes. The crashing test recurses up to ten thousand levels deep. That needs a bigger stack than a Q N X process starts with. On Linux, the same program crashes too when its stack is small."},
+  {"id": "hijau", "sari": "With the class and the reason written, the check passes. If the test ever passes again, the old reason goes stale, and strict mode fails.",
+   "baca": "With the class and the reason written, the check passes. If the test ever passes again, the old reason goes stale, and strict mode fails."},
+  {"id": "tiga", "sari": "Three upstream suites so far: cJSON with CTest, GoogleTest's own samples, and more-itertools with pytest. 771 tests. One difference, explained.",
+   "baca": "Three upstream suites so far: C JSON with C Test, Google Test's own samples, and more itertools with pie test. Seven hundred seventy-one tests. One difference, explained."},
+  {"id": "qnxcon", "sari": "It is made for the QNX quick-start target. It sets its own PATH, sends files as tar streams because there is no rsync, needs no root, and refuses a run if the target rebooted in the middle.",
+   "baca": "It is made for the Q N X quick-start target. It sets its own path, sends files as tar streams because there is no r sync, needs no root, and refuses a run if the target rebooted in the middle."},
+  {"id": "ci", "sari": "CI never needs a QNX target. check reads the committed results and fails any pull request that adds a failure without a reason.",
+   "baca": "C I never needs a Q N X target. Check reads the committed results, and fails any pull request that adds a failure without a reason."},
+  {"id": "tutup", "sari": "qnx-parity. Python standard library only, Apache 2.0. The tutorial walks you through it, step by step.",
+   "baca": "Q N X parity. Python standard library only, Apache two point oh. The tutorial walks you through it, step by step."}
+ ]
+}

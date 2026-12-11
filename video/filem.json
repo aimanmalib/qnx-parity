@@ -1,0 +1,90 @@
+{
+ "_nota": "Demo video values that change without touching code: length, start of each spoken line (s), caption size, words on screen ({{key}} in index.tmpl) and where each terminal cut starts in the take (t1_m..t3_m, take seconds after video/cast_trim.py). The test names and counts come from examples/ (a unit test keeps them equal). After a change: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "tempoh": 131,
+ "sari": {
+  "maks_perkataan": 9,
+  "tanpa": [
+   "tutup"
+  ]
+ },
+ "suara": [
+  {
+   "id": "kait",
+   "mula": 0.6
+  },
+  {
+   "id": "apa",
+   "mula": 10.8
+  },
+  {
+   "id": "qnx",
+   "mula": 24.5
+  },
+  {
+   "id": "linux",
+   "mula": 44.4
+  },
+  {
+   "id": "draft",
+   "mula": 53.4
+  },
+  {
+   "id": "sebab",
+   "mula": 59.2
+  },
+  {
+   "id": "hijau",
+   "mula": 78.6
+  },
+  {
+   "id": "tiga",
+   "mula": 86.6
+  },
+  {
+   "id": "qnxcon",
+   "mula": 98.4
+  },
+  {
+   "id": "ci",
+   "mula": 111.4
+  },
+  {
+   "id": "tutup",
+   "mula": 122.0
+  }
+ ],
+ "teks": {
+  "tajuk": "qnx-parity",
+  "slogan": "Upstream test suites on QNX 8.0, explained test by test.",
+  "kait_a": "cJSON on QNX 8.0:",
+  "kait_b": "21 of 22 tests pass.",
+  "kait_c": "Which one fails only on QNX, and why?",
+  "ujian": "cJSON_test,parse_examples,parse_number,parse_hex4,parse_string,parse_array,parse_object,parse_value,print_string,print_number,print_array,print_object,print_value,misc_tests,parse_with_opts,compare_tests,cjson_add,readme_examples,minify_tests,json_patch_tests,old_utils_tests,misc_utils_tests",
+  "ujian_beza": "misc_tests",
+  "kelas": "platform-difference",
+  "bukti_1": "Recurses up to 10000 levels (CJSON_CIRCULAR_LIMIT) on a circular list.",
+  "bukti_2": "Linux: the same program also crashes under ulimit -s 512.",
+  "bukti_3": "QNX: all 30 misc_tests pass when built with a limit of 1000.",
+  "r1_nama": "cJSON",
+  "r1_ujian": "22",
+  "r1_format": "CTest, JUnit XML",
+  "r1_nota": "21 pass on both. 1 fails only on QNX, explained.",
+  "r2_nama": "GoogleTest",
+  "r2_ujian": "53",
+  "r2_format": "GoogleTest XML",
+  "r2_nota": "52 pass on both. 1 fails on both by design.",
+  "r3_nama": "more-itertools",
+  "r3_ujian": "696",
+  "r3_format": "pytest in a venv",
+  "r3_nota": "696 pass on both.",
+  "jumlah": "771 tests. 0 unexplained differences.",
+  "t1_m": "0",
+  "t2_m": "32.0",
+  "t3_m": "45.5",
+  "url": "github.com/aimanmalib/qnx-parity",
+  "lesen": "Apache-2.0. Python 3.11+ standard library, no dependencies.",
+  "tutorial": "Tutorial: docs/tutorial.md",
+  "kredit": "Recorded on a QNX 8.0 quick-start target in QEMU and a Linux host. QNX is a trademark of BlackBerry Limited.",
+  "label_ai": ""
+ }
+}

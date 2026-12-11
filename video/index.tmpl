@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- Source of the demo video (index.html is generated: python3 -P -E ~/hackathon/pakej video bina <repo>).
+     Words, voice starts and terminal cut points live in video/filem.json; colours are the logo's. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 500; src: url("fonts/familjen-grotesk-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Familjen Grotesk"; font-style: normal; font-weight: 700; src: url("fonts/familjen-grotesk-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Liberation Mono"; font-style: normal; font-weight: 400 700; src: url("fonts/LiberationMono-Regular.ttf") format("truetype"); }
+      :root {
+        --bg: #101b18; --panel: #172622; --rule: #2a443d; --ink: #d9e4df; --dim: #7f958d;
+        --qnx: #e8a23a; --linux: #7fb6a4; --bad: #e0705c;
+        --sans: "Familjen Grotesk", sans-serif; --mono: "Liberation Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+      .mono { font-family: var(--mono); }
+
+      /* Hook */
+      .hook { position: absolute; left: 160px; top: 230px; width: 1600px; }
+      .hook .a { font: 500 56px/1.1 var(--sans); color: var(--dim); }
+      .hook .b { font: 700 150px/1 var(--sans); letter-spacing: -0.02em; margin-top: 18px; }
+      .hook .c { font: 700 64px/1.15 var(--sans); color: var(--qnx); margin-top: 56px; }
+      .strip { position: absolute; left: 160px; top: 800px; display: flex; gap: 10px; }
+      .strip i { display: block; width: 58px; height: 26px; border-radius: 7px; background: var(--qnx); }
+      .strip i.off { background: transparent; border: 5px solid var(--qnx); }
+
+      /* What it is */
+      .mark { position: absolute; left: 160px; top: 110px; display: flex; align-items: center; gap: 36px; }
+      .mark img { width: 128px; height: 128px; }
+      .mark h1 { font: 700 104px/1 var(--sans); letter-spacing: -0.02em; }
+      .node { position: absolute; top: 420px; width: 640px; height: 250px; border-radius: 22px; padding: 40px 44px; background: var(--panel); }
+      .node h2 { font: 700 54px/1.05 var(--sans); }
+      .node p { font: 500 34px/1.3 var(--sans); color: var(--dim); margin-top: 18px; }
+      #n-qnx { left: 160px; border-top: 10px solid var(--qnx); }
+      #n-qnx h2 { color: var(--qnx); }
+      #n-lin { left: 1120px; border-top: 10px solid var(--linux); }
+      #n-lin h2 { color: var(--linux); }
+      #n-cmp { position: absolute; left: 160px; top: 760px; width: 1600px; display: flex; align-items: center; gap: 40px; }
+      #n-cmp .cols { display: flex; gap: 8px; }
+      #n-cmp .cols span { display: block; width: 44px; height: 20px; border-radius: 6px; }
+      #n-cmp b { font: 700 54px/1 var(--sans); white-space: nowrap; }
+      #n-cmp em { font: 500 34px/1.2 var(--sans); color: var(--dim); font-style: normal; }
+
+      /* Terminal take */
+      .frame { position: absolute; left: 60px; top: 40px; width: 1476px; height: 901px; border-radius: 14px; object-fit: cover; }
+      .steps { position: absolute; left: 1580px; top: 64px; width: 300px; list-style: none; }
+      .steps li { font: 500 30px/1.2 var(--sans); color: var(--dim); opacity: .45; padding: 16px 0 16px 22px; border-left: 4px solid var(--rule); }
+      .steps li span { display: block; font: 400 20px/1.3 var(--mono); margin-top: 6px; }
+      .rec { position: absolute; left: 1580px; bottom: 150px; width: 300px; font: 500 24px/1.35 var(--sans); color: var(--dim); }
+
+      /* Test by test */
+      .sig h2 { position: absolute; left: 160px; top: 60px; font: 700 56px/1 var(--sans); }
+      .grid { position: absolute; left: 160px; top: 140px; width: 840px; }
+      .grid .hd, .grid .row { display: grid; grid-template-columns: 1fr 120px 120px 150px; align-items: center; column-gap: 18px; }
+      .grid .hd { font: 700 28px/1 var(--sans); padding-bottom: 14px; }
+      .grid .hd .l { color: var(--linux); } .grid .hd .q { color: var(--qnx); }
+      .grid .row { height: 32px; font: 400 22px/1 var(--mono); color: var(--dim); }
+      .grid .pill { display: block; width: 76px; height: 22px; border-radius: 6px; }
+      .grid .pl { background: var(--linux); } .grid .pq { background: var(--qnx); }
+      .grid .row.beza { color: var(--ink); }
+      .grid .row.beza .pq { background: transparent; border: 4px solid var(--bad); }
+      .grid .tag { font: 700 22px/1 var(--sans); color: var(--bad); }
+      .card { position: absolute; left: 1060px; top: 150px; width: 760px; background: var(--panel); border-radius: 22px; padding: 44px 48px; }
+      .card pre { font: 400 27px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; }
+      .card pre .k { color: var(--dim); }
+      .card pre .v { color: var(--qnx); }
+      .card ul { list-style: none; margin-top: 30px; border-top: 2px solid var(--rule); padding-top: 26px; }
+      .card li { font: 500 31px/1.3 var(--sans); margin-bottom: 22px; padding-left: 26px; border-left: 4px solid var(--linux); }
+
+      /* Results */
+      .res h2 { position: absolute; left: 160px; top: 110px; font: 700 64px/1 var(--sans); }
+      .res .cols { position: absolute; left: 160px; top: 290px; width: 1600px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 60px; }
+      .res .n { font: 700 190px/1 var(--sans); letter-spacing: -0.03em; color: var(--linux); }
+      .res h3 { font: 700 48px/1.1 var(--sans); margin-top: 18px; }
+      .res .f { font: 400 26px/1.3 var(--mono); color: var(--qnx); margin-top: 12px; }
+      .res p { font: 500 32px/1.3 var(--sans); color: var(--dim); margin-top: 22px; }
+      .res .sum { position: absolute; left: 160px; top: 820px; font: 700 56px/1 var(--sans); }
+
+      /* QNX connection */
+      .con h2 { position: absolute; left: 160px; top: 90px; font: 700 64px/1.05 var(--sans); }
+      .con .src { position: absolute; left: 160px; top: 180px; font: 400 28px/1 var(--mono); color: var(--dim); }
+      .con .rows { position: absolute; left: 160px; top: 290px; width: 1600px; }
+      .con .r { display: grid; grid-template-columns: 640px 1fr; column-gap: 60px; align-items: baseline; padding: 30px 0; border-top: 2px solid var(--rule); }
+      .con .r .t { font: 400 34px/1.25 var(--mono); color: var(--qnx); }
+      .con .r .d { font: 500 40px/1.25 var(--sans); }
+
+      /* CI card */
+      .yaml { position: absolute; left: 160px; top: 150px; width: 1360px; background: var(--panel); border-radius: 22px; padding: 48px 56px; }
+      .yaml pre { font: 400 26px/1.6 var(--mono); color: var(--dim); white-space: pre; }
+      .yaml pre b { color: var(--ink); font-weight: 400; }
+      .yaml pre .hl { color: var(--linux); }
+      .yaml p { font: 500 38px/1.3 var(--sans); margin-top: 34px; }
+
+      /* End */
+      .end .mark { top: 250px; }
+      .end .mark h1 { font-size: 140px; }
+      .end .slo { position: absolute; left: 160px; top: 440px; font: 500 52px/1.2 var(--sans); color: var(--dim); width: 1500px; }
+      .end .url { position: absolute; left: 160px; top: 580px; font: 400 50px/1 var(--mono); color: var(--qnx); }
+      .end .meta { position: absolute; left: 160px; top: 680px; font: 500 36px/1.5 var(--sans); }
+      .end .fine { position: absolute; left: 160px; bottom: 70px; font: 500 26px/1.5 var(--sans); color: var(--dim); width: 1600px; }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 500 40px/1.25 var(--sans); color: #fff; background: rgba(8, 14, 12, .88); padding: 8px 24px 10px; border-radius: 10px; max-width: 1640px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+
+      <!-- Hook: the one number a port usually reports -->
+      <div id="s-kait" class="clip scene" data-start="0" data-duration="10.2" data-track-index="1" data-track-kind="graphics">
+        <div class="hook">
+          <div id="k-a" class="a">{{kait_a}}</div>
+          <div id="k-b" class="b">{{kait_b}}</div>
+          <div id="k-c" class="c">{{kait_c}}</div>
+        </div>
+        <div id="k-strip" class="strip"></div>
+      </div>
+
+      <!-- What it is: one host, two runs, one comparison -->
+      <div id="s-apa" class="clip scene" data-start="10.2" data-duration="11.8" data-track-index="1" data-track-kind="graphics">
+        <div class="mark"><img src="assets/logo.svg" alt="" /><h1>{{tajuk}}</h1></div>
+        <div id="n-qnx" class="node"><h2>QNX 8.0 target</h2><p>The project's own suite, built and run over SSH</p></div>
+        <div id="n-lin" class="node"><h2>Linux host</h2><p>The same commit and options, as the reference</p></div>
+        <div id="n-cmp"><div class="cols" id="a-cols"></div><b>Compared test by test</b><em>every QNX-only failure needs a written reason</em></div>
+      </div>
+
+      <!-- Terminal take, part 1: QNX run, Linux run, compare, explain -->
+      <div id="s-t1" class="clip scene" data-start="22" data-duration="31.1" data-track-index="1" data-track-kind="graphics">
+        <ol class="steps" id="st1"></ol>
+        <div class="rec">Recorded run: QNX 8.0 target and Linux host, nothing staged.</div>
+      </div>
+      <video id="t1" class="clip frame" src="assets/term.mp4" data-start="22" data-duration="31.1" data-media-start="{{t1_m}}" data-track-index="10" muted playsinline></video>
+
+      <!-- Test by test: the one difference gets its reason -->
+      <div id="s-sig" class="clip scene sig" data-start="53.1" data-duration="19.4" data-track-index="1" data-track-kind="graphics">
+        <h2>cJSON, test by test</h2>
+        <div class="grid" id="grid"><div class="hd"><span>test</span><span class="l">Linux</span><span class="q">QNX 8.0</span><span></span></div></div>
+        <div class="card">
+          <pre><span class="k">[[exception]]</span>
+<span class="k">match  =</span> "{{ujian_beza}}"
+<span class="k">class  =</span> "<span class="v" id="c-kelas"></span>"
+<span class="k">reason =</span> <span id="c-kosong">""</span></pre>
+          <ul id="c-bukti"><li>{{bukti_1}}</li><li>{{bukti_2}}</li><li>{{bukti_3}}</li></ul>
+        </div>
+      </div>
+
+      <!-- Terminal take, part 2: the written reason, check passes -->
+      <div id="s-t2" class="clip scene" data-start="72.5" data-duration="13.4" data-track-index="1" data-track-kind="graphics">
+        <ol class="steps" id="st2"></ol>
+        <div class="rec">Recorded run: QNX 8.0 target and Linux host, nothing staged.</div>
+      </div>
+      <video id="t2" class="clip frame" src="assets/term.mp4" data-start="72.5" data-duration="13.4" data-media-start="{{t2_m}}" data-track-index="11" muted playsinline></video>
+
+      <!-- Three upstream suites -->
+      <div id="s-tiga" class="clip scene res" data-start="85.9" data-duration="12.1" data-track-index="1" data-track-kind="graphics">
+        <h2>Three upstream suites, real runs on both systems</h2>
+        <div class="cols">
+          <div class="rc"><div class="n">{{r1_ujian}}</div><h3>{{r1_nama}}</h3><div class="f">{{r1_format}}</div><p>{{r1_nota}}</p></div>
+          <div class="rc"><div class="n">{{r2_ujian}}</div><h3>{{r2_nama}}</h3><div class="f">{{r2_format}}</div><p>{{r2_nota}}</p></div>
+          <div class="rc"><div class="n">{{r3_ujian}}</div><h3>{{r3_nama}}</h3><div class="f">{{r3_format}}</div><p>{{r3_nota}}</p></div>
+        </div>
+        <div id="sum" class="sum">{{jumlah}}</div>
+      </div>
+
+      <!-- QNX connection -->
+      <div id="s-con" class="clip scene con" data-start="98" data-duration="13" data-track-index="1" data-track-kind="graphics">
+        <h2>Made for the QNX 8.0 quick-start target</h2>
+        <div class="src">qnxparity/targets/ssh.py, qnxparity/defaults.toml</div>
+        <div class="rows">
+          <div class="r" id="q1"><div class="t">PATH=/proc/boot:/system/bin</div><div class="d">Sets its own PATH before every command</div></div>
+          <div class="r" id="q2"><div class="t">no rsync</div><div class="d">Sends the source and fetches results as tar streams over SSH</div></div>
+          <div class="r" id="q3"><div class="t">ordinary user</div><div class="d">No root and no sudo; works only in $HOME/qnx-parity</div></div>
+          <div class="r" id="q4"><div class="t">no date, no boot id</div><div class="d">Compares uname -a and pidin BootTime before and after; a reboot voids the run</div></div>
+        </div>
+      </div>
+
+      <!-- CI without a QNX target -->
+      <div id="s-ci" class="clip scene" data-start="111" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <ol class="steps" id="st3"></ol>
+        <div class="yaml" id="yaml">
+          <pre><b>.github/workflows/ci.yml</b>
+- name: Parity gate on committed results
+  run: <span class="hl">python3 -m qnxparity check examples/*/ --strict --format junit</span></pre>
+          <p>No QNX target in CI. A pull request that adds a QNX-only failure without a reason fails here.</p>
+        </div>
+      </div>
+      <video id="t3" class="clip frame" src="assets/term.mp4" data-start="111" data-duration="5.7" data-media-start="{{t3_m}}" data-track-index="12" muted playsinline></video>
+
+      <!-- End card -->
+      <div id="s-end" class="clip scene end" data-start="121" data-duration="10" data-track-index="1" data-track-kind="graphics">
+        <div class="mark"><img src="assets/logo.svg" alt="" /><h1 id="e-h1">{{tajuk}}</h1></div>
+        <div class="slo">{{slogan}}</div>
+        <div id="e-url" class="url">{{url}}</div>
+        <div class="meta">{{lesen}}<br />{{tutorial}}</div>
+        <div class="fine">{{kredit}}</div>
+      </div>
+
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, t);
+
+      // Hook: 21 filled QNX results and one hollow one, in suite order
+      const tests = "{{ujian}}".split(","), diff = "{{ujian_beza}}";
+      const strip = document.getElementById("k-strip");
+      tests.forEach((t) => { const i = document.createElement("i"); if (t === diff) i.className = "off"; strip.appendChild(i); });
+      tl.fromTo("#k-b", { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
+      tl.fromTo("#k-strip i", { scaleX: 0 }, { scaleX: 1, duration: 0.3, stagger: 0.04, ease: "power2.out", transformOrigin: "left center" }, 0.4);
+      rise("#k-c", 5.6);
+
+      // What it is: parts appear as they are named
+      const ac = document.getElementById("a-cols");
+      for (let k = 0; k < 8; k++) { const s = document.createElement("span"); s.style.background = k % 2 ? "var(--linux)" : "var(--qnx)"; ac.appendChild(s); }
+      rise("#n-qnx", 14.0); rise("#n-lin", 17.6); rise("#n-cmp", 19.6);
+
+      // Step list beside the terminal; the current step is lit
+      const STEPS = [["Run on QNX 8.0", "run --target ssh:"], ["Run on Linux", "run --target local"], ["Compare", "compare"], ["Draft the reason", "explain --draft"],
+                     ["Write the reason", "exceptions.toml"], ["Check", "check --strict"], ["Gate CI", "check examples/*/"]];
+      ["st1", "st2", "st3"].forEach((id) => {
+        const ol = document.getElementById(id);
+        STEPS.forEach(([a, b]) => { const li = document.createElement("li"); li.innerHTML = a + "<span>" + b + "</span>"; ol.appendChild(li); });
+      });
+      const lit = (id, n, t) => {
+        const li = document.querySelectorAll("#" + id + " li");
+        li.forEach((el, k) => tl.set(el, k === n ? { opacity: 1, color: "#d9e4df", borderLeftColor: "#e8a23a" } : { opacity: 0.45, color: "#7f958d", borderLeftColor: "#2a443d" }, t));
+      };
+      // take seconds of each command (video/work/term-trim.cast) mapped to film time: film = start + (take - media start)
+      const T1 = 22 - {{t1_m}}, T2 = 72.5 - {{t2_m}};
+      lit("st1", 0, 22); lit("st1", 1, T1 + 18.4); lit("st1", 2, T1 + 23.5); lit("st1", 3, T1 + 27.1);
+      lit("st2", 4, 72.5); lit("st2", 5, T2 + 41.0);
+      lit("st3", 6, 111);
+
+      // Test by test grid
+      const grid = document.getElementById("grid");
+      tests.forEach((t) => {
+        const r = document.createElement("div");
+        r.className = "row" + (t === diff ? " beza" : "");
+        r.innerHTML = "<span>" + t + "</span><i class='pill pl'></i><i class='pill pq'></i><span class='tag'>" + (t === diff ? "no reason" : "") + "</span>";
+        grid.appendChild(r);
+      });
+      tl.fromTo("#grid .row", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.03, ease: "none" }, 53.2);
+      tl.fromTo("#c-bukti li", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.5, stagger: 2.6, ease: "expo.out" }, 62.4);
+      tl.set("#c-kelas", { textContent: "" }, 53.1);
+      const kelas = "{{kelas}}";
+      for (let k = 1; k <= kelas.length; k++) tl.set("#c-kelas", { textContent: kelas.slice(0, k) }, 60.0 + k * 0.04);
+      tl.set("#c-kosong", { textContent: '"""\\ …"""' }, 62.4);
+      tl.to("#grid .row.beza .pq", { backgroundColor: "#e8a23a", borderColor: "#e8a23a", duration: 0.5, ease: "power2.out" }, 70.0);
+      tl.set("#grid .row.beza .tag", { textContent: "explained", color: "#7fb6a4" }, 70.0);
+
+      // Results and QNX connection
+      tl.fromTo(".res .rc", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 2.2, ease: "expo.out" }, 86.8);
+      rise("#sum", 94.4);
+      rise("#q1", 101.6); rise("#q2", 103.2); rise("#q3", 105.8); rise("#q4", 107.0);
+
+      // CI card under the take; it shows when the take ends
+      tl.fromTo("#yaml", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 116.6);
+
+      // End card
+      tl.fromTo("#e-h1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 121.1);
+      rise("#e-url", 121.8);
+
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
