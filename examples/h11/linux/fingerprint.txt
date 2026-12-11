@@ -1,0 +1,2 @@
+Linux linux-host 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+620051ed-ccca-4990-9f25-cae5d70b1db3

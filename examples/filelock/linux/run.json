@@ -1,0 +1,11 @@
+{
+  "recipe": "filelock",
+  "rev": "129a1efb6a0e1c40ff7c0b094db1b888fcb46d93",
+  "format": "junit",
+  "target": "local",
+  "test_exit": 0,
+  "files": [
+    "pytest.xml"
+  ],
+  "tool": "0.1.0"
+}

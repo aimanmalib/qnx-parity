@@ -1,0 +1,11 @@
+{
+  "recipe": "h11",
+  "rev": "1c5b07581f058886c8bdd87adababd7d959dc7ca",
+  "format": "junit",
+  "target": "local",
+  "test_exit": 0,
+  "files": [
+    "pytest.xml"
+  ],
+  "tool": "0.1.0"
+}

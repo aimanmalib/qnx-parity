@@ -2,7 +2,8 @@
 
 Each folder holds one recipe's real runs: `qnx/` on a QNX 8.0 target (x86_64, QNX quick-start target
 image in QEMU, native clang toolchain on the target), `linux/` on an x86_64 Linux host, both built from the same
-pinned upstream commit with the same build options (openplc-runtime is the one exception, described below). `REPORT.md` is the output of
+pinned upstream commit with the same build options (openplc-runtime is the one exception, described below). Python
+suites run from a virtual environment on each side. `REPORT.md` is the output of
 `qnx-parity compare <folder> --format md`, and `exceptions.toml` holds the written reason for every
 difference. CI runs `qnx-parity check examples/*/ --strict --format junit` on every push ([docs/ci.md](../docs/ci.md)).
 
@@ -13,7 +14,9 @@ a unit test fails if it goes out of date.
 | Recipe | Upstream commit | Results | Tests | Pass or skip on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
 |---|---|---|---:|---:|---:|---:|---:|
 | [cjson](cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
+| [filelock](filelock/REPORT.md) | [`129a1ef`](https://github.com/tox-dev/filelock/tree/129a1efb6a0e1c40ff7c0b094db1b888fcb46d93) | junit (1 file) | 111 | 111 | 0 | 0 | 0 |
 | [googletest](googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |
+| [h11](h11/REPORT.md) | [`1c5b075`](https://github.com/python-hyper/h11/tree/1c5b07581f058886c8bdd87adababd7d959dc7ca) | junit (1 file) | 78 | 78 | 0 | 0 | 0 |
 | [more-itertools](more-itertools/REPORT.md) | [`8c1a6ef`](https://github.com/more-itertools/more-itertools/tree/8c1a6ef241b51ff055e89219f050ccf4f15f37f6) | junit (1 file) | 696 | 696 | 0 | 0 | 0 |
 | [openplc-runtime](openplc-runtime/REPORT.md) | [`9fb5e1a`](https://github.com/Autonomy-Logic/openplc-runtime/tree/9fb5e1a29b574806f5aea3a4e78202c7a5d658ee) | junit (2 files); QNX side imported | 505 | 482 | 21 | 2 | 0 |
 <!-- table:end -->

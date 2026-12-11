@@ -68,7 +68,9 @@ exist because of QNX, with the files and functions to look at:
 
 ## Results on QNX 8.0
 
-Four upstream suites, run on a QNX 8.0 target and on Linux from the same pinned commit. For
+Six upstream suites, run on a QNX 8.0 target and on Linux from the same pinned commit. filelock and h11 are
+Python packages that the QNX open-source ports project ([qnx-ports/aports](https://github.com/qnx-ports/aports))
+packages for QNX, pinned at the version its build recipe uses. For
 openplc-runtime the QNX side is a real port's own target run, recorded with `qnx-parity import`
 ([examples/README.md](examples/README.md)). The table is
 generated from the committed results by `python3 scripts/examples_table.py --write`, and a unit test fails
@@ -78,7 +80,9 @@ if it goes out of date.
 | Recipe | Upstream commit | Results | Tests | Pass or skip on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
 |---|---|---|---:|---:|---:|---:|---:|
 | [cjson](examples/cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
+| [filelock](examples/filelock/REPORT.md) | [`129a1ef`](https://github.com/tox-dev/filelock/tree/129a1efb6a0e1c40ff7c0b094db1b888fcb46d93) | junit (1 file) | 111 | 111 | 0 | 0 | 0 |
 | [googletest](examples/googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |
+| [h11](examples/h11/REPORT.md) | [`1c5b075`](https://github.com/python-hyper/h11/tree/1c5b07581f058886c8bdd87adababd7d959dc7ca) | junit (1 file) | 78 | 78 | 0 | 0 | 0 |
 | [more-itertools](examples/more-itertools/REPORT.md) | [`8c1a6ef`](https://github.com/more-itertools/more-itertools/tree/8c1a6ef241b51ff055e89219f050ccf4f15f37f6) | junit (1 file) | 696 | 696 | 0 | 0 | 0 |
 | [openplc-runtime](examples/openplc-runtime/REPORT.md) | [`9fb5e1a`](https://github.com/Autonomy-Logic/openplc-runtime/tree/9fb5e1a29b574806f5aea3a4e78202c7a5d658ee) | junit (2 files); QNX side imported | 505 | 482 | 21 | 2 | 0 |
 <!-- table:end -->
@@ -94,8 +98,8 @@ and the [tutorial](docs/tutorial.md) walks through finding it.
 Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
 parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), the comparison
 engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), the
-recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), and three upstream recipes
-(cJSON, GoogleTest, more-itertools) with real QNX 8.0 and Linux results committed under
+recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), five upstream recipes
+(cJSON, GoogleTest, more-itertools, and filelock and h11 from qnx-ports) with real QNX 8.0 and Linux results committed under
 [`examples/`](examples/README.md), and the `check` gate that CI runs on those committed results
 ([docs/ci.md](docs/ci.md)), a step-by-step [tutorial](docs/tutorial.md) built on the real cJSON run, and a
 demo video recorded from one real QNX 8.0 and Linux terminal session ([`video/`](video/)).
