@@ -36,8 +36,8 @@ no reason, and it can also fail when a reason has gone stale because the test no
    SSH session on QNX may start with a minimal one.
 3. **Run the reference.** The same recipe runs on Linux.
 4. **Compare.** Results from JUnit XML, TAP or automake `.trs` files are normalised to pass, fail, error or
-   skip. Each test lands in one class: both pass, both fail (an upstream baseline), fails only on QNX, passes
-   only on QNX, missing on QNX, or missing on Linux.
+   skip. Each test lands in one class: both pass (or both skip), both fail (an upstream baseline), fails only
+   on QNX, passes only on QNX, missing on QNX, or missing on Linux.
 5. **Explain.** Every QNX-only failure needs an entry with a class (upstream baseline, platform difference,
    port gap or environment) and a reason of at least one full sentence. `explain --draft` writes the empty
    entries for you; they keep failing until someone fills in the reason.
@@ -75,7 +75,7 @@ generated from the committed results by `python3 scripts/examples_table.py --wri
 if it goes out of date.
 
 <!-- table:begin -->
-| Recipe | Upstream commit | Results | Tests | Pass on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
+| Recipe | Upstream commit | Results | Tests | Pass or skip on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
 |---|---|---|---:|---:|---:|---:|---:|
 | [cjson](examples/cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
 | [googletest](examples/googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |

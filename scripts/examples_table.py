@@ -52,7 +52,7 @@ def summary(folder: Path) -> dict:
 
 
 def table(prefix: str = "") -> str:
-    rows = ["| Recipe | Upstream commit | Results | Tests | Pass on both | Fail on both (upstream baseline) "
+    rows = ["| Recipe | Upstream commit | Results | Tests | Pass or skip on both | Fail on both (upstream baseline) "
             "| QNX-only, explained | Unexplained |",
             "|---|---|---|---:|---:|---:|---:|---:|"]
     for folder in folders():

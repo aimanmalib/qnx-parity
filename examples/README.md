@@ -10,7 +10,7 @@ The table is generated from the committed results by `python3 scripts/examples_t
 a unit test fails if it goes out of date.
 
 <!-- table:begin -->
-| Recipe | Upstream commit | Results | Tests | Pass on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
+| Recipe | Upstream commit | Results | Tests | Pass or skip on both | Fail on both (upstream baseline) | QNX-only, explained | Unexplained |
 |---|---|---|---:|---:|---:|---:|---:|
 | [cjson](cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
 | [googletest](googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |
