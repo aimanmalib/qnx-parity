@@ -76,6 +76,13 @@ class HantarReferencesTest(unittest.TestCase):
         for cmd in ("run", "compare", "explain", "check"):
             self.assertIn(f"`{cmd}`", text())
 
+    def test_ci_sentence_is_one_line_with_a_commit(self):
+        # Pasted verbatim into the form and matched line by line, so it must not wrap.
+        lead = "The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit "
+        lines = [ln for ln in text().splitlines() if lead in ln]
+        self.assertEqual(len(lines), 1)
+        self.assertRegex(lines[0], re.escape(lead) + r"`[0-9a-f]{7,40}`\.$")
+
 
 class HantarPolicyTest(unittest.TestCase):
     def test_no_timing_private_names_or_disclosure(self):

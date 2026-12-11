@@ -68,8 +68,8 @@ automake `.trs`). The source is fetched on the host and streamed to the target w
 built with the target's own clang and tested at low priority inside one working folder, as an ordinary
 user with no root access.
 
-The host tests use `unittest` with a fake `ssh` program, so they need no network and no QNX target. The
-unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit `168b923`.
+The host tests use `unittest` with a fake `ssh` program, so they need no network and no QNX target.
+The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit `168b923`.
 
 ## QNX connection
 
