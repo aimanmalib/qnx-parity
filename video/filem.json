@@ -1,5 +1,5 @@
 {
- "_nota": "Demo video values that change without touching code: length, start of each spoken line (s), caption size, words on screen ({{key}} in index.tmpl) and where each terminal cut starts in the take (t1_m..t3_m, take seconds after video/cast_trim.py). The test names and counts come from examples/ (a unit test keeps them equal). After a change: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "_nota": "Demo video values that change without touching code: length, start of each spoken line (s), caption size, words on screen ({{key}} in index.tmpl) and where each terminal cut starts in the take (t1_m..t3_m, take seconds after video/cast_trim.py). The test names and counts come from examples/ (a unit test keeps them equal). After a change, rebuild the video with the private video tool (not part of this repo).",
  "tempoh": 131,
  "sari": {
   "maks_perkataan": 9,
