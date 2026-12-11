@@ -36,8 +36,8 @@ folders that only the port's own scripts may change.
 
 ## Result
 
-505 tests: 482 pass on both, 21 fail on both (upstream failures at that commit), 2 fail only on QNX and
-both are explained (`port-gap`: the process lookup reads `/proc/<pid>/exe`, which QNX procfs names
+505 tests: 466 pass and 16 are skipped on both, 21 fail on both (upstream failures at that commit),
+2 fail only on QNX and both are explained (`port-gap`: the process lookup reads `/proc/<pid>/exe`, which QNX procfs names
 `/proc/<pid>/exefile`; `environment`: a symbolic link cannot be created under `/tmp` on that target
 image). `qnx-parity check examples/openplc-runtime --strict` exits 0.
 

@@ -52,9 +52,9 @@ unexplained failure.
 
 Four upstream suites run on QNX 8.0 and Linux from the same pinned commit: cJSON (CTest), GoogleTest
 (its own XML reports), more-itertools (pytest), and the pytest suites of OpenPLC Runtime v4, whose QNX side
-is a real port's own target run, recorded with `qnx-parity import`. That is 1276 tests: 1251 pass on both
-systems, 22 fail on both (upstream baselines that fail on Linux too), and 3 fail only on QNX, each with
-its reason written down. None is left unexplained.
+is a real port's own target run, recorded with `qnx-parity import`. That is 1276 tests: 1251 pass or are
+skipped on both systems (1234 pass, 17 are skipped on both), 22 fail on both (upstream baselines that
+fail on Linux too), and 3 fail only on QNX, each with its reason written down. None is left unexplained.
 
 One QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
 starts with. The reason in `examples/cjson/exceptions.toml` records the evidence from both systems, and the

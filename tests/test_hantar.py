@@ -33,13 +33,27 @@ def classes():
     return total
 
 
+def outcomes():
+    """Outcome pairs of the both-pass rows: a test skipped on both sides is not a pass."""
+    total = Counter()
+    for name in EXAMPLES:
+        folder = ROOT / "examples" / name
+        for r in compare(load_run(folder / "linux"), load_run(folder / "qnx")):
+            if r.cls == "both-pass":
+                total["pass" if r.linux == r.qnx == "pass" else
+                      "skip" if r.linux == r.qnx == "skip" else "mixed"] += 1
+    return total
+
+
 class HantarNumbersTest(unittest.TestCase):
     def test_totals_match_committed_results(self):
         c = classes()
         n = sum(c.values())
-        same = c["both-pass"] + c["both-fail"]
-        sentence = (f"That is {n} tests: {same - c['both-fail']} pass on both\n"
-                    f"systems, {c['both-fail']} fail on both (upstream baselines")
+        o = outcomes()
+        self.assertEqual(o["mixed"], 0)  # a pass on one side and a skip on the other needs its own words
+        sentence = (f"That is {n} tests: {c['both-pass']} pass or are skipped on both systems "
+                    f"({o['pass']} pass, {o['skip']} are skipped on both), "
+                    f"{c['both-fail']} fail on both (upstream baselines")
         self.assertIn(" ".join(sentence.split()), " ".join(description().split()))
         self.assertIn(f"{c['qnx-only-fail']} fail only on QNX", " ".join(description().split()))
         self.assertEqual(sum(v for k, v in c.items() if k not in ("both-pass", "both-fail", "qnx-only-fail")), 0)
