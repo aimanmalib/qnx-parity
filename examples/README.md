@@ -30,6 +30,13 @@ a unit test fails if it goes out of date.
   report (`--gtest_output=xml`), so results are kept per `TEST()`, not per program. One test fails on
   both systems by design (sample 9 demonstrates a custom failure printer): that is an upstream baseline,
   so it needs no exception.
+- **filelock** and **h11** — two pure-Python packages that
+  [qnx-ports/aports](https://github.com/qnx-ports/aports) packages for QNX (`extra/python3-filelock`,
+  `extra/python3-h11`), pinned at the version in their build recipes (filelock 3.18.0, h11 0.16.0). Neither
+  is installed on the target image, so each side installs the upstream source at that tag into a virtual
+  environment and runs its pytest suite with Python 3.14. filelock's 20 Windows-only tests are skipped on
+  both systems; every other test passes on both, and h11 passes all 78. No QNX difference was found
+  ([ADR 0011](../docs/decisions/0011-two-packages-from-qnx-ports.md)).
 - **more-itertools** — a pure-Python library. The recipe creates a virtual environment inside its own
   working folder on each target, installs a pinned pytest there, and pytest writes JUnit XML (xunit2).
   Python 3.14 on both sides. All tests have the same outcome on both systems.

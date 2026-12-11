@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.
 
-<p align="center"><img src="docs/media/cli-help.svg" width="720" alt="Terminal output of qnx-parity --help listing the run, compare, explain and check commands"></p>
+<p align="center"><img src="docs/media/cli-help.svg" width="720" alt="Terminal output of qnx-parity --help listing the run, compare, explain, import and check commands"></p>
 
 ## Why
 
@@ -52,6 +52,10 @@ A port that already runs its tests with its own scripts can skip step 2: `qnx-pa
 durations, timestamps and the machine name removed, and `"imported": true` in `run.json`. The fingerprint
 must contain the target's `uname -a` line ([ADR 0009](docs/decisions/0009-import-results-from-another-harness.md)).
 
+## How it differs from other QNX test tools
+
+setup-qnx runs a library's own tests on QNX in CI and tells you if they pass. qnx-parity asks a narrower question: which tests behave differently on QNX than on Linux, and why. Every difference needs a written reason in exceptions.toml. With --strict, a reason that no longer matches any difference fails the check. A port's known gaps stay on record, and a new gap can't hide under an old reason.
+
 ## QNX connection
 
 qnx-parity is a host tool whose whole job is testing software for QNX 8.0. These are the parts that
@@ -87,19 +91,24 @@ if it goes out of date.
 | [openplc-runtime](examples/openplc-runtime/REPORT.md) | [`9fb5e1a`](https://github.com/Autonomy-Logic/openplc-runtime/tree/9fb5e1a29b574806f5aea3a4e78202c7a5d658ee) | junit (2 files); QNX side imported | 505 | 482 | 21 | 2 | 0 |
 <!-- table:end -->
 
-The one QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
-starts with. The evidence from both systems is in [`examples/cjson/exceptions.toml`](examples/cjson/exceptions.toml),
-and the [tutorial](docs/tutorial.md) walks through finding it.
+Three tests fail only on QNX, and each has its reason written down. One is a cJSON test that recurses deeper
+than the main-thread stack a QNX 8.0 process starts with. The evidence from both systems is in
+[`examples/cjson/exceptions.toml`](examples/cjson/exceptions.toml), and the [tutorial](docs/tutorial.md) walks
+through finding it. The other two are in OpenPLC: one test looks up processes through `/proc/<pid>/exe`, which
+QNX procfs calls `/proc/<pid>/exefile` (a gap in the port), and one creates a symbolic link under `/tmp`, which
+the target image's file-system layout refuses ([`examples/openplc-runtime/exceptions.toml`](examples/openplc-runtime/exceptions.toml)).
+filelock and h11 behave the same on both systems.
 
-<p align="center"><img src="docs/media/check-examples.svg" width="600" alt="Terminal: qnx-parity check over the three committed example folders, each with no unexplained difference, exit 0"></p>
+<p align="center"><img src="docs/media/check-examples.svg" width="600" alt="Terminal: qnx-parity check over the six committed example folders, each with no unexplained difference, exit 0"></p>
 
 ## Status
 
 Done: the command-line skeleton, the packaged defaults and exit codes, the host test gate, the result
 parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-formats)), the comparison
 engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), the
-recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), five upstream recipes
-(cJSON, GoogleTest, more-itertools, and filelock and h11 from qnx-ports) with real QNX 8.0 and Linux results committed under
+recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), `import` for results from
+another test harness, six upstream recipes (cJSON, GoogleTest, more-itertools, filelock and h11 from qnx-ports,
+and OpenPLC Runtime v4 from a real QNX port) with real QNX 8.0 and Linux results committed under
 [`examples/`](examples/README.md), and the `check` gate that CI runs on those committed results
 ([docs/ci.md](docs/ci.md)), a step-by-step [tutorial](docs/tutorial.md) built on the real cJSON run, and a
 demo video recorded from one real QNX 8.0 and Linux terminal session ([`video/`](video/)).

@@ -126,12 +126,16 @@ port maintainers to keep `examples/`-style results in their own repositories and
 - CI never runs a QNX target. QNX results come from your own target and are committed as files.
 - The tool does not patch upstream code. A suite that does not build on QNX without changes waits for the port.
 
+## How it differs from other QNX test tools
+
+setup-qnx runs a library's own tests on QNX in CI and tells you if they pass. qnx-parity asks a narrower question: which tests behave differently on QNX than on Linux, and why. Every difference needs a written reason in exceptions.toml. With --strict, a reason that no longer matches any difference fails the check. A port's known gaps stay on record, and a new gap can't hide under an old reason.
+
 ## How it meets the judging criteria
 
 **Technological Implementation.** Real runs on QNX 8.0: five upstream suites built and run on the target
 (two in C and C++ with its native clang, three in Python), plus a real port's own target run imported for OpenPLC, results and target fingerprints committed, checked in CI on every push.
 
-**Design.** One recipe file per suite, four commands (`run`, `compare`, `explain`, `check`) and exit codes
+**Design.** One recipe file per suite, five commands (`run`, `import`, `compare`, `explain`, `check`) and exit codes
 that a CI job can act on.
 
 **Potential Impact.** Any project ported to QNX can keep its test differences, and the reasons for them, in
