@@ -66,7 +66,9 @@ def render(title: str, shown: str, lines: list[str], t: dict = THEME) -> str:
     out.append(f'<g font-family="{t["font"]}" font-size="{t["size"]}">')
     for i, line in enumerate(body):
         y = t["bar_h"] + t["pad"] + (i + 1) * t["line"] - 5
-        out.append(f'<text x="{t["pad"]}" y="{y}" fill="{colour(line, t)}">{html.escape(line).replace(" ", "\u00a0")}</text>')
+        # Built outside the f-string: a backslash inside an f-string expression is a SyntaxError before Python 3.12.
+        esc = html.escape(line).replace(" ", "\u00a0")
+        out.append(f'<text x="{t["pad"]}" y="{y}" fill="{colour(line, t)}">{esc}</text>')
     out.append("</g></svg>")
     return "\n".join(out) + "\n"
 
