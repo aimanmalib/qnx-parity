@@ -47,6 +47,11 @@ no reason, and it can also fail when a reason has gone stale because the test no
 Each run also records a target fingerprint before and after. If the target reboots or changes in the
 middle of a run, which happens on shared lab machines, the run is marked invalid instead of compared.
 
+A port that already runs its tests with its own scripts can skip step 2: `qnx-parity import <folder>
+--side qnx --format junit --fingerprint <file> <result files>` records those files as a run folder, with
+durations, timestamps and the machine name removed, and `"imported": true` in `run.json`. The fingerprint
+must contain the target's `uname -a` line ([ADR 0009](docs/decisions/0009-import-results-from-another-harness.md)).
+
 ## QNX connection
 
 qnx-parity is a host tool whose whole job is testing software for QNX 8.0. These are the parts that

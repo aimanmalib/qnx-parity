@@ -21,5 +21,8 @@
 - `docs/tutorial.md`: a step-by-step codelab built on the real cJSON run, from recipe to CI gate. The README
   names the QNX-specific files and functions, lists the QNX target, toolchain and versions used, and carries
   the examples table, generated from the committed results like the one in `examples/README.md`.
+- `import` records result files produced by another test harness (a port's own target scripts) as a run
+  folder: durations, timestamps and machine names removed, the `uname -a` line required in the fingerprint,
+  `"imported": true` in `run.json`, an existing folder kept unless `--force` (decision record 0009).
 - `scripts/demo-explain.sh` replays the explain loop on the committed cJSON results for the docs images;
   issue and pull request templates and a code of conduct under `.github/`.

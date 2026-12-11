@@ -26,7 +26,7 @@ class CliTest(unittest.TestCase):
             self.assertIn(name, out)
 
     def test_every_command_is_implemented(self):
-        self.assertEqual(set(cli.COMMANDS), set(commands.HANDLED) | {"run"})
+        self.assertEqual(set(cli.COMMANDS), set(commands.HANDLED) | {"run", "import"})
 
     def test_comparison_commands_without_paths_are_usage_errors(self):
         for name in commands.HANDLED:

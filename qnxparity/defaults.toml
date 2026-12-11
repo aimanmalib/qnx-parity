@@ -120,3 +120,11 @@ junit_suite = "qnx-parity"
 require_fingerprint = true
 # With several folders, the exit code is the first of these that any folder returned ([exit] names).
 exit_order = ["error", "unexplained", "stale", "ok"]
+
+[import]
+# `import` records result files that another test harness produced into a run folder.
+# The fingerprint must name the operating system: one line starting with one of these (`uname -a` output).
+uname_prefixes = ["QNX ", "Linux "]
+# Which target kind each side stands for; its [target] hostname placeholder replaces the
+# machine name in the uname line, as `run` does.
+kind = { linux = "local", qnx = "ssh" }
