@@ -42,7 +42,7 @@ no reason, and it can also fail when a reason has gone stale because the test no
    port gap or environment) and a reason of at least one full sentence. `explain --draft` writes the empty
    entries for you; they keep failing until someone fills in the reason.
 6. **Check in CI.** `check` verifies committed results against the exceptions file without any QNX target,
-   so a pull request that adds an unexplained failure turns red.
+   so a pull request that adds an unexplained failure turns red ([CI gate](docs/ci.md)).
 
 Each run also records a target fingerprint before and after. If the target reboots or changes in the
 middle of a run, which happens on shared lab machines, the run is marked invalid instead of compared.
@@ -54,7 +54,8 @@ parsers for JUnit XML, TAP and automake `.trs` (see [Result formats](#result-for
 engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptions](#exceptions)), the
 recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), and three upstream recipes
 (cJSON, GoogleTest, more-itertools) with real QNX 8.0 and Linux results committed under
-[`examples/`](examples/README.md). Next: the `check` gate for CI on committed results, and a tutorial.
+[`examples/`](examples/README.md), and the `check` gate that CI runs on those committed results
+([docs/ci.md](docs/ci.md)). Next: a tutorial.
 
 ## Recipes
 

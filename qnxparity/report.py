@@ -110,10 +110,10 @@ def to_markdown(data: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def to_junit(data: dict) -> str:
+def junit_suite(data: dict) -> ET.Element:
     """One test case per test id; a difference without a reason (and, with --strict, a stale entry) fails."""
-    suite = ET.Element("testsuite", name=str(defaults()["report"]["junit_suite"]))
     name = data["recipe"] or "parity"
+    suite = ET.Element("testsuite", name=name)
     failures = 0
     for t in data["tests"]:
         case = ET.SubElement(suite, "testcase", classname=name, name=t["id"])
@@ -130,11 +130,43 @@ def to_junit(data: dict) -> str:
             ET.SubElement(case, "failure", message=f"stale exception at line {e['line']}: matches no difference")
         else:
             ET.SubElement(case, "skipped", message="stale exception (fails with --strict)")
-    suite.set("tests", str(len(suite)))
-    suite.set("failures", str(failures))
-    suite.set("errors", "0")
-    ET.indent(suite)
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(suite, encoding="unicode") + "\n"
+    _counts(suite, failures, 0)
+    return suite
+
+
+def error_suite(folder: str, message: str) -> ET.Element:
+    """A folder that could not be checked at all: one test case carrying the error."""
+    suite = ET.Element("testsuite", name=folder)
+    case = ET.SubElement(suite, "testcase", classname=folder, name="load")
+    ET.SubElement(case, "error", message=message)
+    _counts(suite, 0, 1)
+    return suite
+
+
+def _counts(el: ET.Element, failures: int, errors: int, tests: int | None = None) -> None:
+    el.set("tests", str(len(el) if tests is None else tests))
+    el.set("failures", str(failures))
+    el.set("errors", str(errors))
+
+
+def _xml(el: ET.Element) -> str:
+    ET.indent(el)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(el, encoding="unicode") + "\n"
+
+
+def to_junit(data: dict) -> str:
+    suite = junit_suite(data)
+    suite.set("name", str(defaults()["report"]["junit_suite"]))
+    return _xml(suite)
+
+
+def to_junit_many(suites: list[ET.Element]) -> str:
+    """Several checked folders in one file, as CI test-report tools expect it."""
+    root = ET.Element("testsuites", name=str(defaults()["report"]["junit_suite"]))
+    root.extend(suites)
+    _counts(root, *(sum(int(s.get(k, "0")) for s in suites) for k in ("failures", "errors")),
+            tests=sum(int(s.get("tests", "0")) for s in suites))
+    return _xml(root)
 
 
 RENDER = {"md": to_markdown, "json": to_json, "junit": to_junit}

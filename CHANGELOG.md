@@ -15,3 +15,6 @@
   in `examples/` and a summary table generated from them (decision records 0005 and 0006).
 - `run` also removes machine names (`hostname="…"`) and absolute paths into the recipe's working folder
   from result files.
+- `check` takes several folders and writes one JUnit report for CI, requires a target fingerprint on
+  both runs, and runs on `examples/` in GitHub Actions; `docs/ci.md` shows a port project how to keep
+  QNX results in its repository and gate pull requests on them (decision record 0007).

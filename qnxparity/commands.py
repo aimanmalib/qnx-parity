@@ -18,6 +18,7 @@ DRAFT_HEADER = (
 
 
 HANDLED = ("compare", "explain", "check")
+LOAD_ERRORS = (RunError, ParseError, exceptions.ExceptionsError)
 
 
 class UsageError(ValueError):
@@ -26,7 +27,10 @@ class UsageError(ValueError):
 
 def add_arguments(name: str, sub: argparse.ArgumentParser) -> None:
     """Options shared by the three commands, plus each command's own."""
-    sub.add_argument("folder", nargs="?", help="folder holding linux/, qnx/ and exceptions.toml")
+    if name == "check":
+        sub.add_argument("folder", nargs="*", help="one or more folders holding linux/, qnx/ and exceptions.toml")
+    else:
+        sub.add_argument("folder", nargs="?", help="folder holding linux/, qnx/ and exceptions.toml")
     sub.add_argument("--linux", metavar="DIR", help="Linux reference run folder (default: <folder>/linux)")
     sub.add_argument("--qnx", metavar="DIR", help="QNX run folder (default: <folder>/qnx)")
     sub.add_argument("--exceptions", metavar="FILE", help="exceptions file (default: <folder>/exceptions.toml)")
@@ -39,7 +43,7 @@ def add_arguments(name: str, sub: argparse.ArgumentParser) -> None:
                          help="append an empty entry to the exceptions file for each unexplained difference")
 
 
-def _paths(args: argparse.Namespace) -> tuple[Path, Path, Path]:
+def paths(args: argparse.Namespace) -> tuple[Path, Path, Path]:
     """Run folders and exceptions file. Without a folder, the exceptions file defaults to the current one."""
     cfg, folder = defaults(), Path(args.folder) if args.folder else Path(".")
     if not args.folder and not (args.linux and args.qnx):
@@ -50,7 +54,7 @@ def _paths(args: argparse.Namespace) -> tuple[Path, Path, Path]:
     return linux, qnx, exc
 
 
-def _summary(data: dict) -> str:
+def summary(data: dict) -> str:
     counts = ", ".join(f"{c} {n}" for c, n in data["counts"].items() if n)
     lines = [f"{data['recipe'] or 'parity'}: {counts}"]
     by_id = {t["id"]: t for t in data["tests"]}
@@ -65,37 +69,43 @@ def _summary(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _write(text: str, output: str | None) -> None:
+def write(text: str, output: str | None) -> None:
     if output:
         Path(output).write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
 
 
+def evaluate(linux_dir: Path, qnx_dir: Path, exc_path: Path, strict: bool) -> dict:
+    """Load both runs and the exceptions file and return the report data. Raises LOAD_ERRORS."""
+    linux, qnx = load_run(linux_dir), load_run(qnx_dir)
+    rows = compare(linux, qnx)
+    verdict = exceptions.evaluate(rows, exceptions.load(exc_path))
+    return report.to_dict(report.header(linux, qnx), rows, verdict, strict)
+
+
 def run(name: str, args: argparse.Namespace) -> int:
     try:
-        linux_dir, qnx_dir, exc_path = _paths(args)
-        linux, qnx = load_run(linux_dir), load_run(qnx_dir)
-        entries = exceptions.load(exc_path)
+        linux_dir, qnx_dir, exc_path = paths(args)
+        if name == "explain" and args.draft:
+            linux, qnx = load_run(linux_dir), load_run(qnx_dir)
+            rows = compare(linux, qnx)
+            entries = exceptions.load(exc_path)
+            _draft(exc_path, exceptions.evaluate(rows, entries), entries)
+        data = evaluate(linux_dir, qnx_dir, exc_path, args.strict)
     except UsageError as exc:
         print(f"qnx-parity {name}: {exc}", file=sys.stderr)
         return exit_code("usage")
-    except (RunError, ParseError, exceptions.ExceptionsError) as exc:
+    except LOAD_ERRORS as exc:
         print(f"qnx-parity {name}: {exc}", file=sys.stderr)
         return exit_code("error")
-    rows = compare(linux, qnx)
-    verdict = exceptions.evaluate(rows, entries)
-    if name == "explain" and args.draft:
-        _draft(exc_path, verdict, entries)
-        verdict = exceptions.evaluate(rows, exceptions.load(exc_path))
-    data = report.to_dict(report.header(linux, qnx), rows, verdict, args.strict)
     fmt = getattr(args, "format", None)
     if fmt:
-        _write(report.RENDER[fmt](data), args.output)
+        write(report.RENDER[fmt](data), args.output)
     elif name == "compare":
-        _write(report.to_markdown(data), args.output)
+        write(report.to_markdown(data), args.output)
     else:
-        _write(_summary(data), getattr(args, "output", None))
+        write(summary(data), getattr(args, "output", None))
     if name == "compare" and (fmt or args.output):
         sys.stderr.write(f"result: {report.verdict_text(data)} (exit {data['exit']})\n")
     return data["exit"]

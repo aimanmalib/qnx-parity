@@ -4,7 +4,7 @@ Each folder holds one recipe's real runs: `qnx/` on a QNX 8.0 target (x86_64, QN
 image in QEMU, native clang toolchain on the target), `linux/` on an x86_64 Linux host, both built from the same
 pinned upstream commit with the same build options. `REPORT.md` is the output of
 `qnx-parity compare <folder> --format md`, and `exceptions.toml` holds the written reason for every
-difference. The host gate runs `qnx-parity check <folder> --strict` on each folder.
+difference. CI runs `qnx-parity check examples/*/ --strict --format junit` on every push ([docs/ci.md](../docs/ci.md)).
 
 The table is generated from the committed results by `python3 scripts/examples_table.py --write`;
 a unit test fails if it goes out of date.

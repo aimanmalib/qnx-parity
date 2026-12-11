@@ -6,7 +6,7 @@ import argparse
 import sys
 from collections.abc import Sequence
 
-from qnxparity import __version__, commands, runner
+from qnxparity import __version__, check, commands, runner
 from qnxparity.config import exit_code
 
 COMMANDS = {
@@ -46,6 +46,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "run":
         return runner.main(args)
+    if args.command == "check":
+        return check.run(args)
     return commands.run(args.command, args)
 
 

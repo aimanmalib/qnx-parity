@@ -113,3 +113,10 @@ keys = ["match", "class", "reason", "link"]
 formats = ["md", "json", "junit"]
 md_rows_max = 200              # Markdown lists at most this many tests per class
 junit_suite = "qnx-parity"
+
+[check]
+# `check` is the CI gate on committed results. A run folder without a fingerprint cannot be traced to
+# the target that produced it, so check treats it as an error rather than as evidence.
+require_fingerprint = true
+# With several folders, the exit code is the first of these that any folder returned ([exit] names).
+exit_order = ["error", "unexplained", "stale", "ok"]

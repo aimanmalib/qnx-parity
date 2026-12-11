@@ -24,3 +24,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Quality gate
         run: bash scripts/gerbang-ujian.sh
+      # The parity gate: committed QNX and Linux results against each folder's exceptions.toml.
+      # A pull request that adds a QNX-only failure without a written reason fails here.
+      - name: Parity gate on committed results
+        run: python3 -m qnxparity check examples/*/ --strict --format junit --output parity-junit.xml
+      - name: Keep the parity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-junit-py${{ matrix.python-version }}
+          path: parity-junit.xml
+          if-no-files-found: ignore
