@@ -1,0 +1,4 @@
+QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+Python 3.14.0, pytest 9.2.0
+upstream v4.3.2 9fb5e1a29b574806f5aea3a4e78202c7a5d658ee with the port's patches applied
+results recorded 2026-12-11T04:39:27Z

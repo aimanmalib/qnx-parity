@@ -1,0 +1,28 @@
+# Exceptions for qnx-parity: one entry per test that fails (or is missing) only on QNX.
+# QNX side: imported from the QNX port's own target run (patches applied, ADR 0010).
+# Linux side: the same pinned upstream commit without patches, run by recipes/openplc-runtime.toml.
+# The 21 tests that fail on both sides are upstream failures at v4.3.2 and need no entry here.
+
+# qnx-only-fail: linux=pass qnx=fail
+# assert [] == [<pid>]
+[[exception]]
+match = "tests.pytest.discovery.test_etherdog_manager::test_leftover_etherdog_is_killed"
+class = "port-gap"
+reason = """\
+The EtherDOG manager finds a leftover EtherCAT helper by reading the executable link of every running \
+process under /proc/<pid>/exe. That entry is Linux procfs; QNX 8.0 procfs names the executable in \
+/proc/<pid>/exefile instead, so on QNX the search returns an empty list and the test's leftover process is \
+never found. The port has not adapted this lookup because EtherCAT is disabled in its QNX build; it is \
+the place to change if EtherCAT is ever enabled on QNX."""
+
+# qnx-only-fail: linux=pass qnx=fail
+# OSError: [Errno 89] Function not implemented (os.symlink under /tmp)
+[[exception]]
+match = "tests.pytest.discovery.test_etherdog_manager::test_session_file_is_not_written_through_a_symlink"
+class = "environment"
+reason = """\
+The test's fixture creates its folder under /tmp and then makes a symbolic link inside it. On the QNX \
+target image used for this run, /tmp is itself a link to /data/var/tmp, and creating a symlink through \
+that link fails with ENOSYS, while the same call on /data/var/tmp succeeds. Setting TMPDIR does not help \
+because the fixture names /tmp directly. The runtime itself never creates symlinks under /tmp, so the \
+failure comes from the target's file-system layout, not from the code under test."""

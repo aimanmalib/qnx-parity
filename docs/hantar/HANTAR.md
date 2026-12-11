@@ -50,14 +50,18 @@ With `--strict`, a reason that no longer matches anything, because the test pass
 `check` works on committed results with no QNX target, so CI can turn a pull request red when it adds an
 unexplained failure.
 
-Three upstream suites run on QNX 8.0 and Linux from the same pinned commit: cJSON (CTest), GoogleTest
-(its own XML reports) and more-itertools (pytest). That is 771 tests: 769 have the same result on both
-systems, 1 fails on both by design (an upstream baseline), and 1 fails only on QNX, with its reason
-written down. None is left unexplained.
+Four upstream suites run on QNX 8.0 and Linux from the same pinned commit: cJSON (CTest), GoogleTest
+(its own XML reports), more-itertools (pytest), and the pytest suites of OpenPLC Runtime v4, whose QNX side
+is a real port's own target run, recorded with `qnx-parity import`. That is 1276 tests: 1251 pass on both
+systems, 22 fail on both (upstream baselines that fail on Linux too), and 3 fail only on QNX, each with
+its reason written down. None is left unexplained.
 
-The QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
+One QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
 starts with. The reason in `examples/cjson/exceptions.toml` records the evidence from both systems, and the
-tutorial walks through finding it.
+tutorial walks through finding it. The other two are in OpenPLC: one test looks up processes through
+`/proc/<pid>/exe`, which QNX procfs calls `/proc/<pid>/exefile` (a gap in the port), and one creates a
+symbolic link under `/tmp`, which the target image's file-system layout refuses
+(`examples/openplc-runtime/exceptions.toml`).
 
 ## How I built it
 
@@ -84,6 +88,7 @@ qnx-parity is a host tool whose whole job is testing software for QNX 8.0. The p
   boot id, so a reboot in the middle of a run is detected from `uname -a` and the `BootTime` line of
   `pidin info`, read before and after. A changed fingerprint makes the run invalid instead of compared.
 - `recipes/`: each recipe builds the upstream tree on the target with the native QNX clang, with no patches.
+  The OpenPLC recipe is the Linux reference; its QNX side comes from the port's own run (`qnx-parity import`).
 - `examples/*/qnx/fingerprint.txt`: every committed QNX result starts with `QNX qnx-target 8.0.0`.
 - `qnxparity/normalise.py` (`scrub()`): test durations are removed before anything is written, because the
   QNX license does not allow publishing benchmark results.
@@ -121,8 +126,8 @@ port maintainers to keep `examples/`-style results in their own repositories and
 
 ## How it meets the judging criteria
 
-**Technological Implementation.** Real runs on QNX 8.0: three upstream suites, built on the target with its
-native clang, results and target fingerprints committed, checked in CI on every push.
+**Technological Implementation.** Real runs on QNX 8.0: three upstream suites built on the target with its
+native clang, plus a real port's own target run imported for OpenPLC, results and target fingerprints committed, checked in CI on every push.
 
 **Design.** One recipe file per suite, four commands (`run`, `compare`, `explain`, `check`) and exit codes
 that a CI job can act on.

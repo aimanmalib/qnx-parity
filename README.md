@@ -68,7 +68,9 @@ exist because of QNX, with the files and functions to look at:
 
 ## Results on QNX 8.0
 
-Three upstream suites, run on a QNX 8.0 target and on Linux from the same pinned commit. The table is
+Four upstream suites, run on a QNX 8.0 target and on Linux from the same pinned commit. For
+openplc-runtime the QNX side is a real port's own target run, recorded with `qnx-parity import`
+([examples/README.md](examples/README.md)). The table is
 generated from the committed results by `python3 scripts/examples_table.py --write`, and a unit test fails
 if it goes out of date.
 
@@ -78,6 +80,7 @@ if it goes out of date.
 | [cjson](examples/cjson/REPORT.md) | [`c859b25`](https://github.com/DaveGamble/cJSON/tree/c859b25da02955fef659d658b8f324b5cde87be3) | junit (1 file) | 22 | 21 | 0 | 1 | 0 |
 | [googletest](examples/googletest/REPORT.md) | [`52eb810`](https://github.com/google/googletest/tree/52eb8108c5bdec04579160ae17225d66034bd723) | junit (10 files) | 53 | 52 | 1 | 0 | 0 |
 | [more-itertools](examples/more-itertools/REPORT.md) | [`8c1a6ef`](https://github.com/more-itertools/more-itertools/tree/8c1a6ef241b51ff055e89219f050ccf4f15f37f6) | junit (1 file) | 696 | 696 | 0 | 0 | 0 |
+| [openplc-runtime](examples/openplc-runtime/REPORT.md) | [`9fb5e1a`](https://github.com/Autonomy-Logic/openplc-runtime/tree/9fb5e1a29b574806f5aea3a4e78202c7a5d658ee) | junit (2 files); QNX side imported | 505 | 482 | 21 | 2 | 0 |
 <!-- table:end -->
 
 The one QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process

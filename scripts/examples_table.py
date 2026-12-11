@@ -41,7 +41,8 @@ def summary(folder: Path) -> dict:
         "name": data["recipe"],
         "url": f"{recipe['source']['git']}/tree/{data['rev']}",
         "rev": data["rev"][:7],
-        "format": f"{meta['format']} ({len(meta['files'])} file{'s' if len(meta['files']) != 1 else ''})",
+        "format": f"{meta['format']} ({len(meta['files'])} file{'s' if len(meta['files']) != 1 else ''})"
+                  + ("; QNX side imported" if meta.get("imported") else ""),
         "tests": sum(counts.values()),
         "both_pass": counts["both-pass"],
         "both_fail": counts["both-fail"],

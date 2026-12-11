@@ -1,0 +1,35 @@
+# OpenPLC Runtime v4 (GPL-3.0) — the upstream pytest suites, run as the Linux reference for a real QNX port.
+# Only this recipe lives here; no upstream code is copied into this repository.
+# The QNX side of examples/openplc-runtime is imported from the port's own target run (`qnx-parity import`),
+# because that run already exists, is pinned to the same commit and needs the port's patches (ADR 0010).
+#
+# Suite selection follows the port's two pytest sessions: the core tree and the Python plugin tree, run
+# separately so their conftest files do not clash, with the OPC-UA suites left out (disabled on QNX).
+# `-o addopts=` drops upstream's --maxfail so every failure is listed; a hung network test stops at 60 s.
+# Set PYTHON to choose the interpreter (the QNX run used Python 3.14); the default is python3.
+name = "openplc-runtime"
+
+[source]
+git = "https://github.com/Autonomy-Logic/openplc-runtime"
+rev = "9fb5e1a29b574806f5aea3a4e78202c7a5d658ee"   # tag v4.3.2
+
+[build]
+steps = [
+  '"${PYTHON:-python3}" -m venv .venv',
+  # requirements.txt plus every Python plugin's requirements.txt, as upstream CI installs them.
+  'set -- ; for f in requirements.txt core/src/drivers/plugins/python/*/requirements.txt; do set -- "$@" -r "$f"; done; .venv/bin/python -m pip install --quiet --disable-pip-version-check "$@" pytest==9.2.0 pytest-asyncio pytest-timeout',
+]
+
+[test]
+command = """
+IGNORE='--ignore=tests/pytest/plugins/opcua --ignore=core/src/drivers/plugins/python/opcua'
+OPTS='-o addopts= -o log_cli=false -o junit_family=xunit2 -p no:cacheprovider -q --continue-on-collection-errors --timeout=60'
+.venv/bin/python -m pytest tests/pytest $OPTS $IGNORE --junitxml=t2-core.xml
+.venv/bin/python -m pytest core/src/drivers/plugins/python $OPTS $IGNORE --junitxml=t2-plugins.xml
+"""
+results = ["t2-core.xml", "t2-plugins.xml"]
+format = "junit"
+
+[target]
+needs = ["cc", "make"]
+timeout_s = 1500                  # pip install and the core session each fit well inside this

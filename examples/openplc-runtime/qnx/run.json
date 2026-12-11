@@ -1,0 +1,13 @@
+{
+  "recipe": "openplc-runtime",
+  "rev": "9fb5e1a29b574806f5aea3a4e78202c7a5d658ee",
+  "format": "junit",
+  "target": "ssh",
+  "imported": true,
+  "source": "the QNX port's own target run, patches applied",
+  "files": [
+    "t2-core.xml",
+    "t2-plugins.xml"
+  ],
+  "tool": "0.1.0"
+}
