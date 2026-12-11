@@ -89,8 +89,9 @@ engine with exceptions and reports (`compare`, `explain`, `check`; see [Exceptio
 recipe format with the local and SSH runners (`run`; see [Recipes](#recipes)), and three upstream recipes
 (cJSON, GoogleTest, more-itertools) with real QNX 8.0 and Linux results committed under
 [`examples/`](examples/README.md), and the `check` gate that CI runs on those committed results
-([docs/ci.md](docs/ci.md)), and a step-by-step [tutorial](docs/tutorial.md) built on the real cJSON run.
-Next: a short demo video.
+([docs/ci.md](docs/ci.md)), a step-by-step [tutorial](docs/tutorial.md) built on the real cJSON run, and a
+demo video recorded from one real QNX 8.0 and Linux terminal session ([`video/`](video/)).
+Next: more recipes from QNX open-source ports, and an `aarch64` target.
 
 ## Recipes
 
