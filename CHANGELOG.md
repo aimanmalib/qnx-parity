@@ -26,3 +26,4 @@
   `"imported": true` in `run.json`, an existing folder kept unless `--force` (decision record 0009).
 - `scripts/demo-explain.sh` replays the explain loop on the committed cJSON results for the docs images;
   issue and pull request templates and a code of conduct under `.github/`.
+- README: demo video link in the header and a "Judges in 2 minutes" section; the submission text links the video.

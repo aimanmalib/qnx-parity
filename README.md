@@ -5,12 +5,21 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-101b18" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/python-3.11%2B%20stdlib%20only-101b18" alt="Python 3.11 or newer, standard library only"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"></p>
 
 <p align="center"><b>Upstream test suites on QNX 8.0, compared with Linux test by test</b> · <i>setiap ujian yang gagal di QNX mesti ada sebab bertulis</i><br>
+▶︎ <a href="https://youtu.be/ccCq7MljCbs"><b>Demo video, 2 min 11 s</b></a><br>
 <a href="#see-it-run">Terminal demo</a> · <a href="#build-and-run">Build and run</a> · <a href="docs/tutorial.md">Tutorial</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#results-on-qnx-80">Results</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.
 
 <p align="center"><img src="docs/media/cli-help.svg" width="720" alt="Terminal output of qnx-parity --help listing the run, compare, explain, import and check commands"></p>
+
+## Judges in 2 minutes
+
+1. Watch the [demo video](https://youtu.be/ccCq7MljCbs) (2 min 11 s): one recipe, a QNX 8.0 run and a Linux run, and a verdict for every test.
+2. Run `python3 -m qnxparity check examples/*/ --strict` with Python 3.11 or newer. Exit 0 means every test that fails only on QNX in the six committed suites has a written reason.
+3. Run `bash scripts/demo-explain.sh` to replay the explain loop on the real cJSON results: `check` fails, a reason is written, `check` passes.
+4. Read [Results on QNX 8.0](#results-on-qnx-80). Every count there is generated from `examples/*/`, and every QNX fingerprint starts with `QNX qnx-target 8.0.0`.
+5. Run `bash scripts/gerbang-ujian.sh` on any Linux machine for the host tests, with no network and no QNX target.
 
 ## Why
 

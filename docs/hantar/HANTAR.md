@@ -24,7 +24,7 @@ Developer Tooling & Host Tools. Bonus prize this entry fits: Best Codelab / Tuto
 - Repository: https://github.com/aimanmalib/qnx-parity
 - Tutorial (codelab): https://github.com/aimanmalib/qnx-parity/blob/main/docs/tutorial.md
 - Results on QNX 8.0 and Linux: https://github.com/aimanmalib/qnx-parity/blob/main/examples/README.md
-- Video (131 s, YouTube): the link is added here when the video is uploaded.
+- Video (131 s, YouTube): https://youtu.be/ccCq7MljCbs
 
 ## About the project
 
