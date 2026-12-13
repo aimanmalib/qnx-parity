@@ -27,3 +27,4 @@
 - `scripts/demo-explain.sh` replays the explain loop on the committed cJSON results for the docs images;
   issue and pull request templates and a code of conduct under `.github/`.
 - README: demo video link in the header and a "Judges in 2 minutes" section; the submission text links the video.
+- Submission text: the project description is cut to 889 words (from 1259); every count, recipe, credit and judging-criteria paragraph is kept.
