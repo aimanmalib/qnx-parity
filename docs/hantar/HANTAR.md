@@ -38,8 +38,8 @@ month's explanation is still true. I wanted one tool that keeps those answers in
 ## What it does
 
 qnx-parity runs a project's own test suite on a QNX 8.0 target over SSH, runs the same suite on Linux as
-the reference, and compares the two results test by test: pass on both, fail on both (an upstream
-baseline), fail only on QNX, and three rarer classes.
+the reference, and compares the two results test by test: pass on both, fail on both, fail
+only on QNX, and three rarer classes.
 
 A test that fails only on QNX needs an entry in `exceptions.toml` with a class and a written reason.
 `explain --draft` writes the empty entries; they keep the check failing until a person fills in the reason.
@@ -66,8 +66,6 @@ network and no QNX target.
 The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit `168b923`.
 
 ## QNX connection
-
-The parts that exist because of QNX:
 
 - `qnxparity/targets/ssh.py` (`SshTarget.wrap()`): a non-interactive SSH session on the QNX quick-start
   target image starts without `/usr/bin` on the `PATH`, so every command runs with the tool's own `PATH`.
@@ -104,7 +102,7 @@ results are committed as files. Upstream code is never patched.
 
 ## How it differs from other QNX test tools
 
-setup-qnx runs a library's own tests on QNX in CI and tells you if they pass. qnx-parity asks a narrower question: which tests behave differently on QNX than on Linux, and why. A new gap can't hide under an old reason.
+qnx-porter ports a library and counts its own tests passing on QNX; setup-qnx runs a library's tests on QNX in CI. qnx-parity runs the same pinned suite on Linux too, asks why each test differs and wants a written reason for every QNX-only result, so a new gap can't hide under an old reason.
 
 ## How it meets the judging criteria
 

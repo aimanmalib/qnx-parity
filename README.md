@@ -63,7 +63,7 @@ must contain the target's `uname -a` line ([ADR 0009](docs/decisions/0009-import
 
 ## How it differs from other QNX test tools
 
-setup-qnx runs a library's own tests on QNX in CI and tells you if they pass. qnx-parity asks a narrower question: which tests behave differently on QNX than on Linux, and why. Every difference needs a written reason in exceptions.toml. With --strict, a reason that no longer matches any difference fails the check. A port's known gaps stay on record, and a new gap can't hide under an old reason.
+qnx-porter ports a library to QNX and counts how many of its own tests pass there. setup-qnx runs a library's own tests on QNX in CI and tells you if they pass. qnx-parity asks a narrower question: it runs the same pinned suite on Linux too, then asks which tests behave differently on QNX, and why. Every difference needs a written reason in exceptions.toml. With --strict, a reason that no longer matches any difference fails the check. A port's known gaps stay on record, and a new gap can't hide under an old reason. qnx-porter writes JUnit XML and `qnx-parity import` reads JUnit XML, so the two could work together; that has not been tried yet.
 
 ## QNX connection
 
