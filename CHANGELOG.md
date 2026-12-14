@@ -30,3 +30,6 @@
 - Submission text: the project description is cut to 889 words (from 1259); every count, recipe, credit and judging-criteria paragraph is kept.
 - README and submission text: "How it differs from other QNX test tools" now names qnx-porter as well as setup-qnx, and says what qnx-parity adds (a Linux reference run of the same commit and a written reason for every difference).
 - HTML report: `compare --format html` and `check --format html` write one self-contained page (English and Malay, every test one row, the reason for each QNX-only result); `docs/report/parity-report.html` is built from the committed examples by `scripts/parity_report.py` (decision record 0012).
+- `scripts/report_shots.py` renders the README image `docs/media/parity-report.png` and five 1500 x 1000 gallery
+  cards in `docs/gallery/devpost/` from the committed parity report and terminal media; captions live in
+  `gallery.json`, and `docs/hantar/BORANG.md` lists them (unit test `tests/test_gallery.py`).
