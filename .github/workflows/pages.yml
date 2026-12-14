@@ -1,0 +1,46 @@
+# Publishes the parity report (docs/report/parity-report.html, generated and committed; decision
+# records 0012 and 0013) to GitHub Pages as parity-report.html and index.html. Only that one static
+# file is published: no secrets, no QNX software, SDK or target. While the repository is private the
+# job is skipped, so CI stays green; it deploys on the first push or manual run after it is public.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Collect the report
+        run: |
+          mkdir _site
+          cp docs/report/parity-report.html _site/parity-report.html
+          cp docs/report/parity-report.html _site/index.html
+
+      - name: Upload the report
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

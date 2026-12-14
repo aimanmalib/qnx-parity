@@ -18,7 +18,7 @@ One recipe file, 2 runs of the same upstream suite (QNX target and Linux referen
 1. Watch the [demo video](https://youtu.be/ccCq7MljCbs) (2 min 11 s): one recipe, a QNX 8.0 run and a Linux run, and a verdict for every test. The video was recorded with three suites and 771 tests. The repository now has six suites and 1465 tests.
 2. Run `python3 -m qnxparity check examples/*/ --strict` with Python 3.11 or newer. Exit 0 means every test that fails only on QNX in the six committed suites has a written reason.
 3. Run `bash scripts/demo-explain.sh` to replay the explain loop on the real cJSON results: `check` fails, a reason is written, `check` passes.
-4. Open the [parity report](docs/report/parity-report.html) (one HTML file, no network) or read [Results on QNX 8.0](#results-on-qnx-80). Every count is generated from `examples/*/`, and every QNX fingerprint starts with `QNX qnx-target 8.0.0`.
+4. Open the [parity report](https://aimanmalib.github.io/qnx-parity/parity-report.html) (one HTML page on GitHub Pages; [the same file in the repository](docs/report/parity-report.html) opens with no network) or read [Results on QNX 8.0](#results-on-qnx-80). Every count is generated from `examples/*/`, and every QNX fingerprint starts with `QNX qnx-target 8.0.0`.
 5. Run `bash scripts/gerbang-ujian.sh` on any Linux machine for the host tests, with no network and no QNX target.
 
 ## Why
@@ -91,7 +91,7 @@ if it goes out of date.
 
 <p align="center"><a href="docs/report/parity-report.html"><img src="docs/media/parity-report.png" width="720" alt="The parity report: 1465 tests from six upstream suites, with a table of how many pass on both systems, fail on both, or fail only on QNX with a reason"></a></p>
 
-The same results as one page: [`docs/report/parity-report.html`](docs/report/parity-report.html) lists every test with its
+One page holds the same results, [published on GitHub Pages](https://aimanmalib.github.io/qnx-parity/parity-report.html) from [`docs/report/parity-report.html`](docs/report/parity-report.html): every test with its
 Linux result, QNX result, class and reason, in English or Bahasa Melayu. It is a single file with no outside resources, built by
 `python3 scripts/parity_report.py --write`; download it and open it in any browser.
 
@@ -280,7 +280,7 @@ qnx-parity menjalankan suite ujian huluan di sasaran QNX 8.0 melalui SSH dan di 
 kemudian membanding keputusan ujian demi ujian. Setiap ujian yang gagal hanya di QNX mesti ada sebab
 bertulis dalam fail pengecualian; alat ini gagal bila ada perbezaan tanpa sebab. Dokumentasi penuh dalam
 bahasa Inggeris.
-Laporan pariti satu fail ([`docs/report/parity-report.html`](docs/report/parity-report.html)) boleh dibaca dalam
+Laporan pariti satu fail ([di GitHub Pages](https://aimanmalib.github.io/qnx-parity/parity-report.html) atau [`docs/report/parity-report.html`](docs/report/parity-report.html)) boleh dibaca dalam
 Bahasa Melayu melalui suis bahasa di bahagian atasnya.
 
 ## Work with Sasa Teguh

@@ -155,6 +155,24 @@ class WorkflowTest(unittest.TestCase):
         self.assertRegex(runs, r"qnxparity check examples/\*/ --strict --format junit --output \S+")
         self.assertNotRegex(text.lower(), r"\bqnx sdp\b|qcc|ssh ")
 
+    def test_ci_can_be_run_by_hand(self):
+        text = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+        self.assertRegex(text, r"(?m)^  workflow_dispatch:")
+
+    def test_pages_publishes_only_the_committed_report(self):
+        text = (ROOT / ".github" / "workflows" / "pages.yml").read_text()
+        self.assertIn("if: ${{ !github.event.repository.private }}", text)
+        self.assertNotIn("secrets.", text)
+        self.assertNotRegex(text.lower(), r"\bqnx sdp\b|qcc|ssh ")
+        copies = re.findall(r"cp (\S+) _site/(\S+)", text)
+        self.assertEqual(sorted(copies), [("docs/report/parity-report.html", "index.html"),
+                                          ("docs/report/parity-report.html", "parity-report.html")])
+        self.assertTrue((ROOT / "docs" / "report" / "parity-report.html").is_file())
+        self.assertRegex(text, r"path: _site\n")
+        url = "https://aimanmalib.github.io/qnx-parity/parity-report.html"
+        for doc in ("README.md", "docs/hantar/HANTAR.md"):
+            self.assertIn(url, (ROOT / doc).read_text(encoding="utf-8"), doc)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,3 +34,4 @@
   cards in `docs/gallery/devpost/` from the committed parity report and terminal media; captions live in
   `gallery.json`, and `docs/hantar/BORANG.md` lists them (unit test `tests/test_gallery.py`).
 - README and submission text: one sentence after the video link says the video shows three suites and 771 tests, and the repository now has six suites and 1465 tests; a unit test keeps the second count equal to the committed results.
+- Parity report on GitHub Pages: `.github/workflows/pages.yml` publishes the committed `docs/report/parity-report.html` (skipped while the repository is private), the README and the submission link to it, and `ci.yml` can be run by hand (decision record 0013).
