@@ -33,3 +33,4 @@
 - `scripts/report_shots.py` renders the README image `docs/media/parity-report.png` and five 1500 x 1000 gallery
   cards in `docs/gallery/devpost/` from the committed parity report and terminal media; captions live in
   `gallery.json`, and `docs/hantar/BORANG.md` lists them (unit test `tests/test_gallery.py`).
+- README and submission text: one sentence after the video link says the video shows three suites and 771 tests, and the repository now has six suites and 1465 tests; a unit test keeps the second count equal to the committed results.

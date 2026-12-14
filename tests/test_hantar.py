@@ -58,6 +58,14 @@ class HantarNumbersTest(unittest.TestCase):
         self.assertIn(f"{c['qnx-only-fail']} fail only on QNX", " ".join(description().split()))
         self.assertEqual(sum(v for k, v in c.items() if k not in ("both-pass", "both-fail", "qnx-only-fail")), 0)
 
+    def test_video_note_matches_committed_results(self):
+        words = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+        n = sum(classes().values())
+        note = (f"The video was recorded with three suites and 771 tests. "
+                f"The repository now has {words[len(EXAMPLES)]} suites and {n} tests.")
+        self.assertIn(note, text())
+        self.assertIn(note, (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_every_recipe_is_named(self):
         for name in ("cJSON", "GoogleTest", "more-itertools", "filelock", "h11", "OpenPLC Runtime"):
             self.assertIn(name, description())

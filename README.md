@@ -15,7 +15,7 @@ One recipe file, 2 runs of the same upstream suite (QNX target and Linux referen
 
 ## Judges in 2 minutes
 
-1. Watch the [demo video](https://youtu.be/ccCq7MljCbs) (2 min 11 s): one recipe, a QNX 8.0 run and a Linux run, and a verdict for every test.
+1. Watch the [demo video](https://youtu.be/ccCq7MljCbs) (2 min 11 s): one recipe, a QNX 8.0 run and a Linux run, and a verdict for every test. The video was recorded with three suites and 771 tests. The repository now has six suites and 1465 tests.
 2. Run `python3 -m qnxparity check examples/*/ --strict` with Python 3.11 or newer. Exit 0 means every test that fails only on QNX in the six committed suites has a written reason.
 3. Run `bash scripts/demo-explain.sh` to replay the explain loop on the real cJSON results: `check` fails, a reason is written, `check` passes.
 4. Open the [parity report](docs/report/parity-report.html) (one HTML file, no network) or read [Results on QNX 8.0](#results-on-qnx-80). Every count is generated from `examples/*/`, and every QNX fingerprint starts with `QNX qnx-target 8.0.0`.

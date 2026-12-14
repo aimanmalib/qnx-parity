@@ -25,6 +25,7 @@ Developer Tooling & Host Tools. Bonus prize this entry fits: Best Codelab / Tuto
 - Tutorial (codelab): https://github.com/aimanmalib/qnx-parity/blob/main/docs/tutorial.md
 - Results on QNX 8.0 and Linux: https://github.com/aimanmalib/qnx-parity/blob/main/examples/README.md
 - Video (131 s, YouTube): https://youtu.be/ccCq7MljCbs
+  The video was recorded with three suites and 771 tests. The repository now has six suites and 1465 tests.
 
 ## About the project
 
