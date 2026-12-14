@@ -110,7 +110,7 @@ reason_min = 20                # characters; a draft entry has an empty reason a
 keys = ["match", "class", "reason", "link"]
 
 [report]
-formats = ["md", "json", "junit"]
+formats = ["md", "json", "junit", "html"]
 md_rows_max = 200              # Markdown lists at most this many tests per class
 junit_suite = "qnx-parity"
 

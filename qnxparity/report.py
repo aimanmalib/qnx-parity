@@ -1,4 +1,4 @@
-"""Comparison reports: Markdown for people, JSON for tools, JUnit XML for CI. No durations, ever."""
+"""Comparison reports: Markdown and HTML for people, JSON for tools, JUnit XML for CI. No durations, ever."""
 
 from __future__ import annotations
 
@@ -169,4 +169,9 @@ def to_junit_many(suites: list[ET.Element]) -> str:
     return _xml(root)
 
 
-RENDER = {"md": to_markdown, "json": to_json, "junit": to_junit}
+def to_html(data: dict) -> str:
+    from qnxparity import htmlreport  # loaded only when asked for
+    return htmlreport.to_html(data)
+
+
+RENDER = {"md": to_markdown, "json": to_json, "junit": to_junit, "html": to_html}

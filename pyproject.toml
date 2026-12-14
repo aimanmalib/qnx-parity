@@ -24,4 +24,4 @@ qnx-parity = "qnxparity.cli:main"
 packages = ["qnxparity", "qnxparity.parse", "qnxparity.targets"]
 
 [tool.setuptools.package-data]
-qnxparity = ["defaults.toml"]
+qnxparity = ["defaults.toml", "report_text.toml", "report.css"]

@@ -66,6 +66,9 @@ def render(results: list[tuple[str, dict]], fmt: str | None) -> str:
         if single and "error" not in results[0][1]:
             return report.to_junit(results[0][1])
         return report.to_junit_many(suites)
+    if fmt == "html":  # one page for every folder that loaded; load errors are on standard error
+        from qnxparity import htmlreport
+        return htmlreport.render([(d, {}) for _, d in results if "error" not in d])
     if fmt == "json":
         if single:
             return report.to_json(results[0][1])

@@ -29,10 +29,15 @@ def folders() -> list[Path]:
     return sorted(p for p in EXAMPLES.iterdir() if (p / "qnx").is_dir() and (p / "linux").is_dir())
 
 
-def summary(folder: Path) -> dict:
+def report(folder: Path) -> dict:
+    """The JSON report of one committed example, as `qnx-parity compare --format json` prints it."""
     proc = subprocess.run([sys.executable, "-m", "qnxparity", "compare", str(folder), "--format", "json"],
                           cwd=ROOT, capture_output=True, text=True, check=False)
-    data = json.loads(proc.stdout)
+    return json.loads(proc.stdout)
+
+
+def summary(folder: Path, data: dict | None = None) -> dict:
+    data = data if data is not None else report(folder)
     recipe = tomllib.loads((ROOT / "recipes" / f"{data['recipe']}.toml").read_text(encoding="utf-8"))
     meta = json.loads((folder / "qnx" / "run.json").read_text(encoding="utf-8"))
     counts = data["counts"]
