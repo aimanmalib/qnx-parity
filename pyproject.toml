@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qnx-parity"
-version = "0.1.0"
+version = "1.0.0"
 description = "Run an upstream test suite on QNX 8.0 over SSH, compare it with a Linux reference run, and require a written reason for every difference."
 readme = "README.md"
 license = { text = "Apache-2.0" }

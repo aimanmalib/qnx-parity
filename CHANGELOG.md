@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-12-15
 
 - Slides: `docs/deck.pdf` (7 slides, built from `deck/kandungan.json`), linked from the README header.
 - `docs/tutorial.md` defines the `qnx-parity` command (an alias for `python3 -m qnxparity`) before the first
