@@ -35,6 +35,13 @@ cd qnx-parity
 python3 -m qnxparity --help
 ```
 
+The steps below call the tool as `qnx-parity`. Without `pip install`, make that name run the module from
+this checkout:
+
+```sh
+alias qnx-parity='python3 -m qnxparity'
+```
+
 ## 2. Point qnx-parity at your target
 
 qnx-parity talks to the target through your normal SSH client, by host alias. Put the alias in an SSH

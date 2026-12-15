@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Slides: `docs/deck.pdf` (7 slides, built from `deck/kandungan.json`), linked from the README header.
+- `docs/tutorial.md` defines the `qnx-parity` command (an alias for `python3 -m qnxparity`) before the first
+  step that uses it.
 - Package skeleton with the `run`, `compare`, `explain` and `check` commands.
 - Exit codes and target defaults in `qnxparity/defaults.toml`.
 - Host test gate and GitHub Actions on Python 3.11 and 3.13.
