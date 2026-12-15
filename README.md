@@ -77,7 +77,7 @@ exist because of QNX, with the files and functions to look at:
 | Detecting a reboot in the middle of a run on a QNX target, which has no `date` and no Linux boot id: `uname -a` plus the `BootTime` line of `pidin info`, read before and after. | `[fingerprint] commands` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml); `Target.fingerprint()` and `RunInvalid` in [`qnxparity/targets/base.py`](qnxparity/targets/base.py) |
 | Building upstream code on the target with the native QNX clang toolchain, with each recipe's build options chosen so both systems build the same tree without patches. | [`recipes/`](recipes/), with the reasons in [ADR 0005](docs/decisions/0005-first-upstream-recipe-cjson.md) and [ADR 0006](docs/decisions/0006-second-and-third-recipes.md) |
 | Real output from QNX 8.0: result files and the target fingerprint, which starts with `QNX qnx-target 8.0.0`. | `examples/*/qnx/` (for example [`examples/cjson/qnx/fingerprint.txt`](examples/cjson/qnx/fingerprint.txt)) |
-| Keeping QNX timing figures out of everything the tool writes, because the license does not allow publishing benchmark results. | `[normalise] patterns` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml); `scrub()` in [`qnxparity/normalise.py`](qnxparity/normalise.py) |
+| Keeping durations out of everything the tool writes. QNX asks entries not to publish performance evaluations of QNX's own software (hackathon forum topic 45882), and a test duration on a target is partly a figure about QNX. | `[normalise] patterns` in [`qnxparity/defaults.toml`](qnxparity/defaults.toml); `scrub()` in [`qnxparity/normalise.py`](qnxparity/normalise.py) |
 
 ## Results on QNX 8.0
 
@@ -265,8 +265,9 @@ under 300 lines, and make sure the code never calls `sudo` or `rsync`.
 
 ## Limits
 
-- No timing figures. Parsers discard per-test durations and reports never contain them, because the QNX
-  license does not allow publishing benchmark results. Counts of passing and failing tests are kept.
+- No timing figures. Parsers discard per-test durations and reports never contain them. QNX asks entries
+  not to publish performance evaluations of QNX's own software (forum topic 45882), and a test duration on
+  a target is partly a figure about QNX. Counts of passing and failing tests are kept.
 - CI never runs a QNX target. QNX results come from your own target and are committed as files.
 - The tool does not patch upstream code. A suite that does not build on QNX without changes is out of scope
   for a recipe until the port itself is fixed.

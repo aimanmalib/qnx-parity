@@ -65,7 +65,7 @@ Python 3.11 or newer, standard library only. A recipe is a small TOML file: pinn
 steps, test command and result format (JUnit XML, TAP or automake `.trs`). It builds the upstream tree on
 the target with no patches and no root access. The host tests use a fake `ssh` program, so they need no
 network and no QNX target.
-The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit `168b923`.
+The unit tests run in GitHub Actions on Python 3.11 and 3.13.
 
 ## QNX connection
 
@@ -75,8 +75,8 @@ The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are gree
   results move as `tar` streams over the SSH channel.
 - `Target.fingerprint()`: with no `date` and no Linux boot id, a reboot during a run is detected from
   `uname -a` and `pidin info`, read before and after; a changed fingerprint makes the run invalid.
-- `qnxparity/normalise.py` (`scrub()`): durations are removed before anything is written, because the QNX
-  license does not allow publishing benchmark results.
+- `qnxparity/normalise.py` (`scrub()`): durations are removed before anything is written. QNX
+  asks entries not to publish performance evaluations of QNX's own software (forum topic 45882).
 
 ## Challenges I ran into
 

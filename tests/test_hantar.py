@@ -98,12 +98,19 @@ class HantarReferencesTest(unittest.TestCase):
         for cmd in ("run", "compare", "explain", "check"):
             self.assertIn(f"`{cmd}`", text())
 
-    def test_ci_sentence_is_one_line_with_a_commit(self):
+    def test_ci_sentence_is_one_line_with_no_unchecked_green_claim(self):
         # Pasted verbatim into the form and matched line by line, so it must not wrap.
-        lead = "The unit tests run in GitHub Actions on Python 3.11 and 3.13. Both jobs are green on commit "
+        # CI is switched off while the repo is private, so the text may not claim a green
+        # run until one has been read; a later "green on commit <sha>" names a real sha.
+        lead = "The unit tests run in GitHub Actions on Python 3.11 and 3.13."
         lines = [ln for ln in text().splitlines() if lead in ln]
         self.assertEqual(len(lines), 1)
-        self.assertRegex(lines[0], re.escape(lead) + r"`[0-9a-f]{7,40}`\.$")
+        self.assertRegex(lines[0], re.escape(lead) + r"( Both jobs are green on commit `[0-9a-f]{7,40}`\.)?$")
+
+    def test_licence_wording_follows_forum_topic_45882(self):
+        body = text()
+        self.assertNotIn("does not allow publishing benchmark results", body)
+        self.assertIn("forum topic 45882", body)
 
 
 class HantarPolicyTest(unittest.TestCase):
