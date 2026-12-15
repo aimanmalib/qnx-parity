@@ -1,0 +1,150 @@
+{
+ "_note": "Deck source. The shared deck build tool prints docs/deck.pdf from this file. Every number on a slide must appear in a file under `sumber`. Images are paths relative to this folder; they are the gallery cards that scripts/report_shots.py renders.",
+ "tajuk": "qnx-parity",
+ "bahasa": "en",
+ "label": "qnx-parity, QNX Global Hackathon 2026",
+ "sumber": [
+  "README.md",
+  "docs/gallery/devpost/README.md"
+ ],
+ "tema": [
+  "deck/tema.css"
+ ],
+ "slaid": [
+  {
+   "id": "cover",
+   "jenis": "biasa",
+   "tajuk": "QNX 8.0 against Linux, test by test",
+   "lead": "One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.",
+   "poin": [
+    "Every test that fails only on QNX must have a written reason."
+   ],
+   "gambar": "../docs/gallery/devpost/1-summary.png",
+   "kapsyen": "The parity report: one page for six upstream suites",
+   "kaki": [
+    "Category: Developer Tooling & Host Tools. Built in Malaysia by Aiman Malib.",
+    "Video (2 min 11 s): https://youtu.be/ccCq7MljCbs",
+    "Code: https://github.com/aimanmalib/qnx-parity"
+   ],
+   "permukaan": "cerah"
+  },
+  {
+   "id": "why",
+   "jenis": "biasa",
+   "tajuk": "One number hides the questions",
+   "kriteria": "Potential Impact",
+   "lead": "A port's test suite usually ends up as \"X of Y tests pass\". A maintainer needs to know which failures matter.",
+   "poin": [
+    "Which failures also happen on Linux, so they are upstream issues?",
+    "Which ones are real platform differences?",
+    "Is last month's explanation still true, or does that test pass now?"
+   ],
+   "gambar": "../docs/gallery/devpost/2-qnx-only.png",
+   "kapsyen": "Two OpenPLC tests fail only on QNX 8.0, each with its written reason",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "how",
+   "jenis": "biasa",
+   "tajuk": "How it works",
+   "kriteria": "Technological Implementation",
+   "lead": "A small TOML recipe names the upstream repository, a pinned commit, the build steps, the test command and the result format.",
+   "poin": [
+    "run: the source streams to the target with tar over ssh, builds with the target's own toolchain and tests with no root access.",
+    "The same recipe runs on Linux as the reference.",
+    "compare: JUnit XML, TAP and automake .trs results are normalised, and each test lands in one class."
+   ],
+   "gambar": "../docs/gallery/devpost/3-check.png",
+   "kapsyen": "check over the six committed suites on a plain host: exit 0",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "explain",
+   "jenis": "biasa",
+   "tajuk": "Written reasons, checked",
+   "kriteria": "Design",
+   "lead": "Each QNX-only failure needs a class and a reason of at least one full sentence in exceptions.toml.",
+   "poin": [
+    "explain --draft writes empty entries; they fail until someone writes the reason.",
+    "With --strict, a reason that no longer matches a difference fails too.",
+    "check needs no QNX target, so CI can run it on every pull request."
+   ],
+   "gambar": "../docs/gallery/devpost/4-explain.png",
+   "kapsyen": "The explain loop on the real cJSON results",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "qnx",
+   "jenis": "biasa",
+   "tajuk": "Built for QNX targets",
+   "kriteria": "Technological Implementation",
+   "lead": "qnx-parity is a host tool whose whole job is testing software for QNX 8.0.",
+   "poin": [
+    "A non-interactive SSH session on the QNX quick-start image starts without /usr/bin, so every command gets the tool's own PATH.",
+    "The target has no rsync, so tar streams over the SSH channel into one working folder.",
+    "uname -a plus the BootTime line of pidin info, read before and after, marks a run invalid if the target rebooted."
+   ],
+   "gambar": "../docs/gallery/devpost/5-bahasa.png",
+   "kapsyen": "The same report in Bahasa Melayu, in one HTML file",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "results",
+   "jenis": "angka",
+   "tajuk": "Results on QNX 8.0",
+   "kriteria": "Technological Implementation",
+   "angka": [
+    {
+     "nilai": "1465",
+     "label": "tests from six upstream suites, run on QNX 8.0 and on Linux from the same pinned commit"
+    },
+    {
+     "nilai": "3",
+     "label": "tests fail only on QNX, and each has its reason written down"
+    },
+    {
+     "nilai": "0",
+     "label": "unexplained differences: check over the six committed suites exits 0"
+    }
+   ],
+   "kaki": [
+    "Suites: cJSON, GoogleTest, more-itertools, filelock and h11 from qnx-ports, and OpenPLC Runtime v4 from a real QNX port.",
+    "Source: the table in README.md, generated from examples/*/ by scripts/examples_table.py"
+   ],
+   "permukaan": "cerah"
+  },
+  {
+   "id": "next",
+   "jenis": "seterusnya",
+   "tajuk": "What's next",
+   "kriteria": "Potential Impact",
+   "langkah": [
+    {
+     "nama": "More recipes",
+     "buka": "More suites from the QNX open-source ports, each pinned at the version its build recipe uses."
+    },
+    {
+     "nama": "An aarch64 target",
+     "buka": "Every result so far comes from an x86_64 target. I add aarch64 when I can run it."
+    },
+    {
+     "nama": "check in port CI",
+     "buka": "check needs no QNX target, so port maintainers can run it in their own CI on committed results."
+    }
+   ],
+   "jalan_tajuk": "Works today",
+   "jalan": [
+    "run, compare, explain, import and check.",
+    "Six recipes with real QNX 8.0 and Linux results committed.",
+    "One report page in English or Bahasa Melayu, with no outside resources."
+   ],
+   "had_tajuk": "Limitations",
+   "had": [
+    "No timing figures: QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882).",
+    "CI never runs a QNX target. QNX results come from your own target.",
+    "The tool does not patch upstream code; one target at a time."
+   ],
+   "permukaan": "cerah"
+  }
+ ]
+}

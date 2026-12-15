@@ -6,7 +6,7 @@
 
 <p align="center"><b>Upstream test suites on QNX 8.0, compared with Linux test by test</b> · <i>setiap ujian yang gagal di QNX mesti ada sebab bertulis</i><br>
 ▶︎ <a href="https://youtu.be/ccCq7MljCbs"><b>Demo video, 2 min 11 s</b></a><br>
-<a href="#see-it-run">Terminal demo</a> · <a href="#build-and-run">Build and run</a> · <a href="docs/tutorial.md">Tutorial</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#results-on-qnx-80">Results</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="#see-it-run">Terminal demo</a> · <a href="#build-and-run">Build and run</a> · <a href="docs/tutorial.md">Tutorial</a> · <a href="docs/deck.pdf">Slides (PDF)</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#results-on-qnx-80">Results</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 One recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.

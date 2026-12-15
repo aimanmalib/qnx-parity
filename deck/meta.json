@@ -1,0 +1,45 @@
+[
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nQNX 8.0 AGAINST LINUX, TEST BY TEST\n\nOne recipe file, 2 runs of the same upstream suite (QNX target and Linux reference), and a verdict that sorts every test into 1 of 6 parity classes.\n\nEvery test that fails only on QNX must have a written reason.\nThe parity report: one page for six upstream suites\n\nCategory: Developer Tooling & Host Tools. Built in Malaysia by Aiman Malib.\n\nVideo (2 min 11 s): https://youtu.be/ccCq7MljCbs\n\nCode: https://github.com/aimanmalib/qnx-parity",
+  "links": [
+   {
+    "href": "https://youtu.be/ccCq7MljCbs",
+    "x": 448.0625,
+    "y": 866.21875,
+    "w": 436.875,
+    "h": 33
+   },
+   {
+    "href": "https://github.com/aimanmalib/qnx-parity",
+    "x": 229.625,
+    "y": 910.609375,
+    "w": 624.109375,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nPOTENTIAL IMPACT\nONE NUMBER HIDES THE QUESTIONS\n\nA port's test suite usually ends up as \"X of Y tests pass\". A maintainer needs to know which failures matter.\n\nWhich failures also happen on Linux, so they are upstream issues?\nWhich ones are real platform differences?\nIs last month's explanation still true, or does that test pass now?\nTwo OpenPLC tests fail only on QNX 8.0, each with its written reason",
+  "links": []
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nHOW IT WORKS\n\nA small TOML recipe names the upstream repository, a pinned commit, the build steps, the test command and the result format.\n\nrun: the source streams to the target with tar over ssh, builds with the target's own toolchain and tests with no root access.\nThe same recipe runs on Linux as the reference.\ncompare: JUnit XML, TAP and automake .trs results are normalised, and each test lands in one class.\ncheck over the six committed suites on a plain host: exit 0",
+  "links": []
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nDESIGN\nWRITTEN REASONS, CHECKED\n\nEach QNX-only failure needs a class and a reason of at least one full sentence in exceptions.toml.\n\nexplain --draft writes empty entries; they fail until someone writes the reason.\nWith --strict, a reason that no longer matches a difference fails too.\ncheck needs no QNX target, so CI can run it on every pull request.\nThe explain loop on the real cJSON results",
+  "links": []
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nBUILT FOR QNX TARGETS\n\nqnx-parity is a host tool whose whole job is testing software for QNX 8.0.\n\nA non-interactive SSH session on the QNX quick-start image starts without /usr/bin, so every command gets the tool's own PATH.\nThe target has no rsync, so tar streams over the SSH channel into one working folder.\nuname -a plus the BootTime line of pidin info, read before and after, marks a run invalid if the target rebooted.\nThe same report in Bahasa Melayu, in one HTML file",
+  "links": []
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nRESULTS ON QNX 8.0\n1465\ntests from six upstream suites, run on QNX 8.0 and on Linux from the same pinned commit\n3\ntests fail only on QNX, and each has its reason written down\n0\nunexplained differences: check over the six committed suites exits 0\n\nSuites: cJSON, GoogleTest, more-itertools, filelock and h11 from qnx-ports, and OpenPLC Runtime v4 from a real QNX port.\n\nSource: the table in README.md, generated from examples/*/ by scripts/examples_table.py",
+  "links": []
+ },
+ {
+  "text": "QNX-PARITY, QNX GLOBAL HACKATHON 2026\nPOTENTIAL IMPACT\nWHAT'S NEXT\nMore recipes\nMore suites from the QNX open-source ports, each pinned at the version its build recipe uses.\nAn aarch64 target\nEvery result so far comes from an x86_64 target. I add aarch64 when I can run it.\ncheck in port CI\ncheck needs no QNX target, so port maintainers can run it in their own CI on committed results.\nWORKS TODAY\nrun, compare, explain, import and check.\nSix recipes with real QNX 8.0 and Linux results committed.\nOne report page in English or Bahasa Melayu, with no outside resources.\nLIMITATIONS\nNo timing figures: QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882).\nCI never runs a QNX target. QNX results come from your own target.\nThe tool does not patch upstream code; one target at a time.",
+  "links": []
+ }
+]
