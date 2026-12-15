@@ -54,6 +54,7 @@ qnx-ports project packages for QNX), and the pytest suites of OpenPLC Runtime v4
 port's own target run, recorded with `qnx-parity import`. That is 1465 tests: 1440 pass or are
 skipped on both systems (1403 pass, 37 are skipped on both), 22 fail on both (upstream baselines that
 fail on Linux too), and 3 fail only on QNX, each with its reason written down. None is left unexplained.
+The video was recorded with three suites and 771 tests. The repository now has six suites and 1465 tests.
 
 One QNX-only failure is a cJSON test that recurses deeper than the main-thread stack a QNX 8.0 process
 starts with. Two are in OpenPLC: `/proc/<pid>/exe` is `/proc/<pid>/exefile` on QNX, and the target image
