@@ -1,5 +1,5 @@
 # h11 (MIT) — qnx-ports package extra/python3-h11, pkgver 0.16.0:
-# https://github.com/qnx-ports/aports/blob/main/extra/python3-h11/APKBUILD
+# https://github.com/qnx-ports/aports/blob/edge/extra/python3-h11/APKBUILD
 # A pure-Python HTTP/1.1 protocol library; its pytest suite runs the same way as the APKBUILD's check().
 # Set PYTHON to choose the interpreter for the virtual environment; the default is python3.
 name = "h11"

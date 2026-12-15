@@ -1,5 +1,5 @@
 # filelock (Unlicense) — qnx-ports package extra/python3-filelock, pkgver 3.18.0:
-# https://github.com/qnx-ports/aports/blob/main/extra/python3-filelock/APKBUILD
+# https://github.com/qnx-ports/aports/blob/edge/extra/python3-filelock/APKBUILD
 # Pure Python, but it locks files with fcntl/flock and checks permissions, so it exercises the OS.
 # The same tests as the APKBUILD's check(): the asyncio suite is left out there and here; the
 # virtualenv suite needs a second packaging tool and does not test locking, so it is left out too.
