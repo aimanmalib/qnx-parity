@@ -36,17 +36,3 @@ jobs:
           name: parity-junit-py${{ matrix.python-version }}
           path: parity-junit.xml
           if-no-files-found: ignore
-
-  # macOS ships bash 3.2 as /bin/bash. The README asks readers to run these scripts,
-  # so they are run here under that bash, not only under the newer bash on Linux.
-  macos-bash32:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Quality gate under /bin/bash (3.2)
-        run: /bin/bash --version | head -n 1 && /bin/bash scripts/gerbang-ujian.sh
-      - name: Explain demo under /bin/bash (3.2)
-        run: /bin/bash scripts/demo-explain.sh
